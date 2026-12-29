@@ -20,12 +20,15 @@
 <meta property="og:title" content="CC Brew — Antes de construir, preguntate si vale la pena">
 <meta property="og:description" content="Evalúa tu idea antes de construirla con IA. Encuentra los puntos débiles, decidí si vale la pena, y llevá lo que sobreviva a Claude Code.">
 <meta property="og:url" content="https://ccbrew.kitifica.com/">
-<meta property="og:image" content="https://ccbrew.kitifica.com/icon-512.png">
+<meta property="og:image" content="https://ccbrew.kitifica.com/landing/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CC Brew: Antes de construir, preguntate si vale la pena.">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CC Brew — Antes de construir, preguntate si vale la pena">
 <meta name="twitter:description" content="Evalúa tu idea antes de construirla con IA. BUILD / RETHINK / DON'T BUILD — la decisión que te ahorra días de construcción innecesaria.">
-<meta name="twitter:image" content="https://ccbrew.kitifica.com/icon-512.png">
+<meta name="twitter:image" content="https://ccbrew.kitifica.com/landing/og.png">
 
 <script type="application/ld+json">
 {
@@ -35,7 +38,7 @@
   "operatingSystem": "CLI (Claude Code)",
   "applicationCategory": "DeveloperApplication",
   "description": "Herramienta para evaluar ideas antes de construirlas con IA. Desafía supuestos, encuentra puntos débiles y decide si vale la pena construir.",
-  "url": "https://ccbrew.kitifica.com/landing/",
+  "url": "https://ccbrew.kitifica.com/",
   "author": { "@type": "Organization", "name": "Kitifica", "url": "https://kitifica.com" }
 }
 </script>
@@ -47,13 +50,15 @@
   --ink-3:       #1C1C1C;
   --ink-4:       #2A2A2A;
   --border:      rgba(255,255,255,0.06);
+  --line:        rgba(255,255,255,0.16);
   --border-warm: rgba(124,58,237,0.22);
   --orange:      #7c3aed;
   --orange-dim:  rgba(124,58,237,0.12);
   --orange-glow: rgba(124,58,237,0.28);
   --text:        #E0E0E0;
-  --text-2:      #888888;
-  --text-3:      #525252;
+  --text-2:      #A5A1AE;
+  --text-3:      #85818F;
+  --violet-soft: #A78BFA; /* violeta legible para texto sobre oscuro */
   --paper:        #F2F0F6;
   --paper-2:      #E6E2EE;
   --paper-ink:    #16141C;
@@ -77,28 +82,25 @@ a { text-decoration: none; color: inherit; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-.eyebrow {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--orange);
-  display: block; margin-bottom: 14px;
-}
+.eyebrow { font-size: 15px; font-weight: 600; color: var(--violet-soft); display: block; margin-bottom: 14px; }
+.hl { color: var(--violet-soft); }
 .section-title {
   font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
-  font-weight: 700; letter-spacing: -0.03em;
-  line-height: 1.1; text-wrap: balance;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  font-weight: 700; letter-spacing: -0.035em;
+  line-height: 1.04; text-wrap: balance;
 }
 .section-sub {
-  font-size: 15px; color: var(--text-2);
-  line-height: 1.75; margin-top: 14px; max-width: 520px;
+  font-size: 17px; color: var(--text-2);
+  line-height: 1.6; margin-top: 18px; max-width: 56ch;
 }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  font-weight: 700; font-size: 13px; border-radius: 100px;
-  border: none; cursor: pointer; min-height: 42px;
+  font-weight: 700; font-size: 15px; border-radius: 100px;
+  border: none; cursor: pointer; min-height: 48px; font-family: inherit;
   transition: background var(--tr), transform var(--tr), border-color var(--tr);
 }
-.btn-primary { background: var(--orange); color: #fff; padding: 11px 22px; }
+.btn-primary { background: var(--orange); color: #fff; padding: 12px 24px; }
 .btn-primary:hover { background: #6c32ce; transform: translateY(-1px); }
 .btn-ghost {
   background: transparent; color: var(--text);
@@ -124,14 +126,14 @@ nav {
 .nav-brand em { font-style: normal; color: var(--orange); }
 .nav-links { display: flex; gap: 2px; margin-right: 8px; }
 .nav-link {
-  font-size: 12px; font-weight: 500; color: var(--text-2);
+  font-size: 14px; font-weight: 500; color: var(--text-2);
   padding: 6px 13px; border-radius: 100px;
   transition: color var(--tr), background var(--tr);
 }
 .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
 .nav-cta {
-  background: var(--orange); color: #fff; font-size: 12px; font-weight: 700;
-  padding: 8px 18px; border-radius: 100px; border: none; cursor: pointer;
+  background: var(--orange); color: #fff; font-size: 14px; font-weight: 700; min-height: 40px;
+  padding: 8px 18px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit;
   transition: background var(--tr), transform var(--tr); white-space: nowrap;
 }
 .nav-cta:hover { background: #6c32ce; transform: scale(1.02); }
@@ -141,12 +143,12 @@ section[id], #hero { scroll-margin-top: 96px; }
 
 /* HERO */
 .hero {
-  min-height: 100svh;
-  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: calc(100svh - 104px);
+  display: grid; grid-template-columns: 1.9fr 1fr;
   gap: 0; align-items: center;
-  padding: 110px 48px 64px;
+  padding: 110px 24px 64px;
   position: relative;
-  max-width: 1160px; margin: 0 auto;
+  max-width: 1248px; margin: 0 auto;
 }
 .hero-bg {
   position: fixed; inset: 0; pointer-events: none; z-index: -1;
@@ -167,7 +169,7 @@ section[id], #hero { scroll-margin-top: 96px; }
   display: inline-flex; align-items: center; gap: 7px;
   border: 1px solid var(--border-warm); border-radius: 100px;
   padding: 4px 12px 4px 6px; margin-bottom: 26px;
-  font-size: 11px; font-weight: 600; color: var(--text-2);
+  font-size: 13px; font-weight: 600; color: var(--text);
 }
 .hero-badge-dot {
   width: 16px; height: 16px; border-radius: 50%;
@@ -178,12 +180,12 @@ section[id], #hero { scroll-margin-top: 96px; }
 @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.7); } }
 .hero h1 {
   font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
   font-weight: 700; letter-spacing: -0.04em;
-  line-height: 1.0; text-wrap: balance; margin-bottom: 20px;
+  line-height: 0.98; max-width: 8.7em; margin-bottom: 20px;
 }
-.hero h1 .accent { color: var(--orange); }
-.hero-sub { font-size: 16px; color: var(--text-2); line-height: 1.7; max-width: 420px; margin-bottom: 32px; }
+.hero h1 .accent { color: #8B5CF6; }
+.hero-sub { font-size: 18px; color: var(--text-2); line-height: 1.6; max-width: 540px; margin-bottom: 32px; }
 .hero-actions { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
 .hero-right { display: flex; align-items: center; justify-content: center; overflow: visible; }
 
@@ -202,194 +204,226 @@ section[id], #hero { scroll-margin-top: 96px; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 90px 20px 48px; gap: 0; min-height: auto; }
   .hero-left { padding-right: 0; }
-  .hero-right { display: none; }
-  .hero-sub { max-width: 100%; font-size: 15px; }
-  .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .hero-sub { max-width: 100%; font-size: 16px; }
+  .hero h1 { font-size: clamp(2rem, 10vw, 4rem); }
 }
 
-/* FEATURE BAR */
-.feature-bar {
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  padding: 18px 24px; background: var(--ink-2);
+/* FRANJA DE DATOS */
+.feature-bar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.feature-bar-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.feature-pill { display: flex; align-items: center; gap: 12px; padding: 0 24px; min-height: 104px; font-size: 16px; font-weight: 600; line-height: 1.3; border-left: 1px solid var(--line); }
+.feature-pill:first-child { border-left: none; padding-left: 0; }
+.feature-pill .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+.feature-pill .dot.green { background: var(--green); border-radius: 0 14px 14px 0; width: 10px; height: 18px; }
+.feature-pill .dot.red { background: var(--red); border-radius: 3px; transform: rotate(45deg); width: 12px; height: 12px; }
+.feature-pill .dot.white { background: #fff; border-radius: 14px 14px 0 0; width: 18px; height: 10px; }
+@media (max-width: 860px) {
+  .feature-bar-inner { grid-template-columns: 1fr 1fr; }
+  .feature-pill, .feature-pill:first-child { min-height: 84px; padding: 0 16px 0 20px; font-size: 14px; }
+  .feature-pill:nth-child(odd) { border-left: none; }
+  .feature-pill:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
-.feature-bar-inner {
-  max-width: 900px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: center;
-  gap: 8px; flex-wrap: wrap;
+
+/* FORMAS 3D (shapes3d.js). El SVG queda de respaldo hasta que dibuja el canvas. */
+.s3d { position: relative; pointer-events: none; }
+.s3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.s3d.on > svg { visibility: hidden; }
+.hero-right .s3d { width: 100%; height: min(82vh, 720px); display: flex; align-items: center; justify-content: center; }
+.hero-right, .cta-3d { pointer-events: none; }
+.hero { overflow-x: clip; }
+.hero-right .s3d canvas { top: -6%; height: 106%; left: 50%; width: 420px; margin-left: -210px; }
+.cta-3d canvas { top: -18%; height: 118%; }
+@media (max-width: 860px) {
+  .hero-right { margin-top: 0; }
+  .hero-right .s3d { height: 440px; }
+  .hero-right .s3d canvas { top: 0; height: 100%; left: 0; width: 100%; margin-left: 0; }
 }
-.feature-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 600; color: var(--text-3);
-  padding: 6px 14px; border-radius: 100px;
-  border: 1px solid var(--border); background: var(--ink-2);
+.sayan-inner .s3d { aspect-ratio: 560 / 300; }
+.save-card .s3d { width: 200px; height: 200px; margin: 0 0 28px -20px; }
+.save-card .s3d svg { margin: 44px 0 0 20px; }
+.cta-3d { align-self: stretch; min-height: 460px; display: flex; align-items: flex-end; justify-content: flex-end; }
+.decision-top .s3d { position: absolute; right: 0; bottom: 0; width: 46%; height: 100%; }
+.kit-3d { position: absolute; right: 0; top: 0; width: 62%; height: 64%; }
+
+/* BASE DE SECCIONES */
+.wrap { max-width: 1200px; margin: 0 auto; }
+.kf-section, .steps-section, .decision-section, .sayan-section, .save-section, .cmp-section, .kit-section { padding: 120px 24px; }
+.head { max-width: 860px; margin-bottom: 56px; }
+.center-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 860px) {
+  .kf-section, .steps-section, .decision-section, .sayan-section, .save-section, .cmp-section, .kit-section { padding: 80px 20px; }
+  .head { margin-bottom: 36px; }
 }
-.feature-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
-.feature-pill .dot.green { background: var(--green); }
-.feature-pill .dot.red { background: var(--red); }
-.feature-bar-sep { color: var(--ink-4); font-size: 14px; }
 
 /* PROBLEM */
-.problem-section { padding: 100px 24px; }
-.problem-inner { max-width: 680px; margin: 0 auto; text-align: center; }
-.problem-inner .section-title { margin-bottom: 24px; }
-.problem-body {
-  font-size: 17px; color: var(--text-2); line-height: 1.75;
-  display: flex; flex-direction: column; gap: 16px;
-}
-.problem-body strong { color: var(--text); }
+.problem-section { padding: 120px 24px; }
+.problem-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: end; }
+.problem-body { font-size: 17px; line-height: 1.65; display: flex; flex-direction: column; gap: 16px; }
 .problem-section--light { background: var(--paper); color: var(--paper-ink); }
-.problem-section--light .problem-body { color: var(--paper-ink-2); }
+.problem-section--light .problem-body { color: #46414F; }
 .problem-section--light .problem-body strong { color: var(--paper-ink); }
-.problem-section--accent { background: var(--orange); color: #fff; position: relative; overflow: hidden; }
-.problem-section--accent::before {
-  content: ''; position: absolute; inset: 0;
-  background-image: url('ccb_logo_v10.png');
-  background-size: cover; background-position: center; background-repeat: no-repeat;
-  mix-blend-mode: hard-light; pointer-events: none;
-}
-.problem-section--accent .problem-inner { position: relative; z-index: 1; }
-.problem-section--accent .eyebrow { color: rgba(255,255,255,0.85); }
-.problem-section--accent .problem-body { color: rgba(255,255,255,0.85); }
-.problem-section--accent .problem-body strong { color: #fff; }
+.problem-section--light .eyebrow, .problem-section--light .hl, .faq-section .eyebrow { color: #6D28D9; }
+@media (max-width: 860px) { .problem-section { padding: 80px 20px; } .problem-inner { grid-template-columns: 1fr; gap: 32px; } }
 
-/* STEPS — lista vertical numerada, línea conectora que crece con el scroll */
-.steps-section { padding: 80px 24px; }
-.steps-inner { max-width: 1100px; margin: 0 auto; }
-.steps-header { text-align: center; margin-bottom: 48px; }
-.steps-track {
-  display: flex; flex-direction: column;
-  max-width: 620px; margin: 0 auto; position: relative;
+/* STEPS — carpetas con pestaña que se apilan al bajar */
+.steps-track { list-style: none; --tab: 48px; }
+.folder { --bg: #7C3AED; --fg: #fff; position: relative; color: var(--fg); padding-top: var(--tab); margin-bottom: 24px; }
+.folder:nth-child(2) { --bg: #4C1D95; --i: 1; }
+.folder:nth-child(3) { --bg: #C4B5FD; --fg: #141218; --i: 2; }
+.folder:nth-child(4) { --bg: #6D28D9; --i: 3; }
+.folder:nth-child(5) { --bg: #F2F0F6; --fg: #141218; --i: 4; margin-bottom: 0; }
+.folder-tab {
+  position: absolute; top: 0; left: calc(var(--i, 0) * 20%); width: 20%; height: calc(var(--tab) + 1px);
+  display: flex; align-items: center; gap: 10px; padding: 0 20px; border: 0; cursor: pointer;
+  background: var(--bg); color: inherit; border-radius: 16px 16px 0 0; text-align: left;
+  font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700;
 }
-.steps-line {
-  position: absolute; left: 26px; top: 27px; bottom: 27px; width: 1.5px;
-  background: linear-gradient(to bottom, var(--border-warm), var(--border-warm));
-  transform: scaleY(0); transform-origin: top;
+.folder-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; z-index: 1; }
+/* curva cóncava donde la pestaña se une a la carpeta */
+.folder-tab::before, .folder-tab::after { content: ''; position: absolute; bottom: 1px; width: 16px; height: 16px; }
+.folder-tab::before { right: 100%; background: radial-gradient(circle at 0 0, transparent 15.5px, var(--bg) 16px); }
+.folder-tab::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent 15.5px, var(--bg) 16px); }
+.folder:first-child .folder-tab::before, .folder:last-child .folder-tab::after { display: none; }
+.folder-body {
+  background: var(--bg); border-radius: 20px; min-height: 416px; padding: 58px 40px 40px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
 }
-@media (prefers-reduced-motion: reduce) { .steps-line { transform: scaleY(1); } }
+.folder:first-child .folder-body { border-top-left-radius: 0; }
+.folder:last-child .folder-body { border-top-right-radius: 0; }
+.folder-copy { align-self: stretch; display: flex; flex-direction: column; }
+.folder h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(30px, 3.6vw, 46px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; margin-bottom: 18px; }
+.folder p { font-size: 17px; line-height: 1.55; max-width: 42ch; }
+.step-result { margin-top: auto; padding-top: 28px; font-size: 15px; font-weight: 600; line-height: 1.45; display: flex; gap: 10px; }
+.step-result::before { content: ''; flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 0 14px 14px 0; background: currentColor; }
 
-.step-card {
-  display: flex; gap: 18px; align-items: flex-start;
-  padding-bottom: 36px; text-align: left; position: relative;
+.art { position: relative; height: 300px; font-family: 'Space Grotesk', system-ui, sans-serif; color: #141218; }
+.art > * { transition: transform .6s cubic-bezier(.2,.9,.3,1.15), opacity .4s; transition-delay: calc(var(--d, 0) * 90ms); }
+.art-idea .bubble { position: absolute; inset: 56px 0 auto 0; background: #F2F0F6; border-radius: 24px 24px 24px 4px; padding: 32px; font-size: clamp(20px, 2.1vw, 27px); font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+.art-idea mark { background: linear-gradient(#F59E0B, #F59E0B) 0 100% / 100% 38% no-repeat; color: inherit; transition: background-size .7s .45s; }
+.note { position: absolute; padding: 12px 18px; border-radius: 12px; background: #F59E0B; font-size: 16px; font-weight: 700; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.art-idea .note:nth-child(2) { top: 14px; right: 16px; transform: rotate(4deg); --d: 7; }
+.art-idea .note:nth-child(3) { bottom: 14px; left: 38%; transform: rotate(-3deg); --d: 9; }
+.art-ask div { position: absolute; width: min(330px, 84%); height: 118px; border-radius: 20px; padding: 22px 24px; font-size: 25px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; box-shadow: 0 14px 34px rgba(0,0,0,.3); }
+.art-ask div:nth-child(1) { left: 0; top: 0; background: #A78BFA; transform: rotate(-4deg); }
+.art-ask div:nth-child(2) { left: 16%; top: 92px; background: #F2F0F6; transform: rotate(3deg); --d: 2; }
+.art-ask div:nth-child(3) { right: 0; bottom: 0; background: #7C3AED; color: #fff; transform: rotate(-3deg); --d: 4; }
+.art-trend { display: flex; align-items: flex-end; gap: 8px; padding-bottom: 40px; }
+.art-trend i { flex: 1; height: calc(var(--h) * 1%); background: #4C1D95; border-radius: 999px; transform-origin: bottom; }
+.art-trend i.now { background: #141218; }
+.art-trend span { position: absolute; left: 0; bottom: 0; font: 600 14px/1.4 -apple-system, system-ui, sans-serif; }
+.art-crit { display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px 8px; align-content: center; }
+.art-crit i { aspect-ratio: 1; border-radius: 50%; background: #C4B5FD; }
+.art-crit i:nth-child(3n) { border-radius: 50% 50% 0 0; }
+.art-crit i:nth-child(4n) { border-radius: 24%; }
+.art-crit b { grid-column: span 5; background: #F2F0F6; border-radius: 16px; padding: 22px 18px; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.15; }
+.art-verdict div { position: absolute; left: 50%; bottom: -70px; width: 210px; height: 310px; margin-left: -105px; border-radius: 20px; padding: 22px; font-size: 31px; font-weight: 700; letter-spacing: -0.03em; line-height: .95; transform-origin: 50% 130%; box-shadow: 0 10px 34px rgba(20,18,24,.28); }
+.art-verdict div:nth-child(1) { background: var(--red); transform: translateX(-64px) rotate(-16deg); }
+.art-verdict div:nth-child(2) { background: var(--yellow, #F59E0B); --d: 2; }
+.art-verdict div:nth-child(3) { background: var(--green); transform: translateX(64px) rotate(16deg); --d: 4; }
+/* estado previo: solo si el JS de animación está activo */
+.anim .folder:not(.in) .art > * { opacity: 0; transform: translateY(40px); }
+.anim .folder:not(.in) .art-trend i { opacity: 1; transform: scaleY(0); }
+.anim .folder:not(.in) .art-verdict div { transform: rotate(0); }
+.anim .folder:not(.in) mark { background-size: 0 38%; }
+
+@media (min-width: 961px) and (min-height: 740px) {
+  .folder { position: sticky; top: calc(88px + var(--i, 0) * var(--tab)); }
 }
-.step-card:last-child { padding-bottom: 0; }
-.step-num {
-  width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
-  background: var(--ink); border: 1px solid var(--border-warm);
-  color: var(--orange);
-  display: flex; align-items: center; justify-content: center;
-  position: relative; z-index: 1;
-}
-.step-num svg { width: 24px; height: 24px; }
-.step-card.highlight .step-num { background: var(--orange-dim); }
-.step-body { padding-top: 8px; }
-.step-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
-.step-card p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
-.step-result {
-  display: inline-block; margin-top: 10px;
-  font-size: 11px; color: var(--text-3); font-style: italic;
+@media (max-width: 960px) {
+  .folder-body { grid-template-columns: 1fr; gap: 32px; padding: 28px 24px; min-height: 0; }
+  .folder-tab { justify-content: center; padding: 0; }
+  .folder-tab span { display: none; }
+  .art { height: 270px; }
+  .art-crit { height: auto; }
+  .art-ask { height: 330px; }
+  .art-ask div:nth-child(2) { top: 104px; }
+  .art-verdict div { width: 136px; margin-left: -68px; font-size: 20px; padding: 16px; }
+  .art-verdict div:nth-child(1) { transform: translateX(-52px) rotate(-7deg); }
+  .art-verdict div:nth-child(3) { transform: translateX(52px) rotate(7deg); }
+  .art-idea .bubble { padding: 24px; inset: 44px 0 auto 0; }
 }
 
 /* DECISION DEMO */
-.decision-section { padding: 80px 24px; }
-.decision-inner { max-width: 900px; margin: 0 auto; }
-.decision-header { text-align: center; margin-bottom: 48px; }
-.decision-demo {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-  max-width: 800px; margin: 0 auto;
-}
-@media (max-width: 640px) { .decision-demo { grid-template-columns: 1fr; } }
-
-.decision-card {
-  background: var(--ink-2); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 24px 20px;
-  transition: border-color var(--tr), transform var(--tr);
-}
-.decision-card:hover { transform: translateY(-2px); }
-.decision-card.build { border-color: rgba(16,185,129,0.3); }
-.decision-card.build:hover { border-color: rgba(16,185,129,0.5); }
-.decision-card.rethink { border-color: rgba(245,158,11,0.3); }
-.decision-card.rethink:hover { border-color: rgba(245,158,11,0.5); }
-.decision-card.dont { border-color: rgba(239,68,68,0.3); }
-.decision-card.dont:hover { border-color: rgba(239,68,68,0.5); }
-
-.decision-label {
-  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.1em;
-  text-transform: uppercase; padding: 3px 9px; border-radius: 6px; margin-bottom: 14px;
-}
-.decision-label.build { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
-.decision-label.rethink { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
-.decision-label.dont { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
-
-.decision-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
-.decision-card p { font-size: 12px; color: var(--text-2); line-height: 1.6; margin-bottom: 8px; }
-.decision-field { margin-bottom: 12px; }
-.decision-field-label { font-size: 10px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-.decision-field-value { font-size: 12px; color: var(--text); line-height: 1.5; }
+.decision-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.decision-card { border-radius: 20px; overflow: hidden; background: var(--ink-2); }
+.decision-top { position: relative; overflow: hidden; min-height: 260px; padding: 28px; color: #0A0A0A; display: flex; flex-direction: column; justify-content: space-between; }
+.build .decision-top { background: var(--green); }
+.rethink .decision-top { background: var(--amber); }
+.decision-top svg { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; }
+.decision-word { position: relative; z-index: 1; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(2.6rem, 5.4vw, 4.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 0.9; }
+.decision-card h3 { position: relative; font-size: 17px; font-weight: 700; max-width: 52%; }
+.decision-body { padding: 8px 28px 20px; }
+.decision-field { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.decision-field:last-child { border-bottom: none; }
+.decision-field-label { font-size: 14px; color: var(--text-2); margin-bottom: 4px; }
+.decision-field-value { font-size: 16px; line-height: 1.5; }
+@media (max-width: 760px) { .decision-demo { grid-template-columns: 1fr; } .decision-top { min-height: 220px; padding: 24px; } .decision-body { padding: 4px 24px 16px; } .rethink .decision-top circle { display: none; } }
+/* etiqueta de veredicto */
+.decision-label { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
+.decision-label.build { background: var(--green); color: #0A0A0A; }
+.decision-label.rethink { background: var(--amber); color: #0A0A0A; }
+.decision-label.dont { background: var(--red); color: #0A0A0A; }
 
 /* CAN SAY NO */
-.sayan-section {
-  padding: 80px 24px;
-  background: var(--ink-2);
-}
-.sayan-inner { max-width: 700px; margin: 0 auto; text-align: center; }
-.sayan-quote {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
-  font-weight: 700; letter-spacing: -0.03em;
-  line-height: 1.2; margin-bottom: 20px;
-  text-wrap: balance;
-}
-.sayan-sub { font-size: 15px; color: var(--text-2); line-height: 1.7; max-width: 520px; margin: 0 auto; }
+.sayan-section { background: var(--ink-2); overflow-x: clip; }
+.sayan-inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px 64px; align-items: end; }
+.sayan-quote { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(2.2rem, 5.6vw, 4.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; text-wrap: balance; }
+.sayan-sub { font-size: 17px; color: var(--text-2); line-height: 1.6; margin-top: 24px; max-width: 56ch; }
+.fallen { width: 100%; height: auto; display: block; overflow: visible; }
+@media (max-width: 860px) { .sayan-inner { grid-template-columns: 1fr; } .fallen { max-width: 340px; } }
 
 /* WHAT YOU SAVE */
-.save-section { padding: 80px 24px; }
-.save-inner { max-width: 900px; margin: 0 auto; }
-.save-header { text-align: center; margin-bottom: 48px; }
-.save-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-@media (max-width: 640px) { .save-grid { grid-template-columns: 1fr; } }
-.save-card {
-  background: var(--ink-2); border: 1px solid var(--border);
-  border-radius: var(--r); padding: 20px 16px; text-align: center;
-  transition: border-color var(--tr), transform var(--tr);
+.save-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.save-card { padding: 36px 32px 8px; border-left: 1px solid var(--line); }
+.save-card:first-child { border-left: none; padding-left: 0; }
+.save-card svg { width: 112px; height: 112px; display: block; overflow: visible; }
+.save-card h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.save-card p { font-size: 16px; color: var(--text-2); line-height: 1.55; }
+@media (max-width: 760px) {
+  .save-grid { grid-template-columns: 1fr; }
+  .save-card, .save-card:first-child { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; padding: 24px 0; align-content: center; border-left: none; border-bottom: 1px solid var(--line); }
+  .save-card .s3d { width: 112px; height: 112px; margin: 0; grid-row: span 2; }
+  .save-card .s3d svg { width: 72px; height: 72px; margin: 20px; }
 }
-.save-card:hover { border-color: var(--border-warm); transform: translateY(-2px); }
-.save-icon { font-size: 28px; margin-bottom: 12px; }
-.save-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-.save-card p { font-size: 11px; color: var(--text-2); line-height: 1.55; }
 
 /* CLAUDE CODE INTEGRATION */
-.claude-section { padding: 80px 24px; background: var(--ink-2); }
-.claude-inner {
-  max-width: 1200px; margin: 0 auto;
-  display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 48px; align-items: center;
-}
-.claude-install-col { display: flex; flex-direction: column; justify-content: center; }
+.claude-section { padding: 120px 24px; background: var(--ink-2); overflow-x: clip; } /* clip: la entrada lateral de GSAP desbordaba en móvil */
+.claude-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 72px; align-items: start; }
+.claude-head { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 72px; align-items: end; }
+.claude-mockup { position: sticky; top: 100px; }
+.claude-install-col { display: flex; flex-direction: column; }
+.claude-desc { font-size: 17px; color: var(--text-2); line-height: 1.6; }
 @media (max-width: 860px) {
-  .claude-inner { grid-template-columns: 1fr; gap: 32px; }
+  .claude-inner, .claude-head { grid-template-columns: 1fr; }
+  .claude-inner { gap: 40px; }
   .claude-mockup { display: none; }
+  .claude-section { padding: 80px 20px; }
 }
-.claude-desc { font-size: 16px; color: var(--text-2); line-height: 1.65; margin: 16px 0 24px; max-width: 420px; }
-.claude-tabs { display: flex; gap: 0; margin-bottom: 0; border-bottom: 1px solid var(--border); }
-.claude-tab-btn {
-  padding: 8px 16px; font-size: 12px; font-weight: 600; color: var(--text-3);
-  background: none; border: none; border-bottom: 2px solid transparent;
-  cursor: pointer; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s;
-  font-family: inherit; letter-spacing: 0.03em;
-}
-.claude-tab-btn.active { color: var(--orange); border-bottom-color: var(--orange); }
-.claude-tab-btn:hover:not(.active) { color: var(--text-2); }
-.claude-tab-panel { display: none; }
-.claude-tab-panel.active { display: block; }
 .claude-code {
   background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-  border-radius: 0 0 10px 10px; padding: 16px 18px; font-family: monospace; font-size: 11px;
-  color: #888; line-height: 1.8; overflow-x: auto; margin-bottom: 16px;
+  border-radius: 0 0 10px 10px; padding: 16px 18px; font-family: ui-monospace, Menlo, monospace; font-size: 13px;
+  color: #B5B1BE; line-height: 1.8; overflow-x: auto; margin-bottom: 16px;
 }
 .claude-code.rounded { border-radius: 10px; margin-top: 10px; }
-.claude-install-wrap {
-  border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 16px;
+.install-steps { list-style: none; counter-reset: paso; gap: 40px; min-width: 0; }
+.install-step { counter-increment: paso; position: relative; padding-left: 42px; min-width: 0; }
+.install-step::before {
+  content: counter(paso); position: absolute; left: 0; top: -2px;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--orange); color: #fff; font-size: 13px; font-weight: 700;
 }
-.claude-install-wrap .claude-tabs { border-bottom: 1px solid var(--border); padding: 0 4px; background: rgba(255,255,255,0.02); }
+.install-step h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.install-step h3 code { font-size: 19px; color: #a78bfa; }
+.install-step p { font-size: 15px; color: var(--text-2); line-height: 1.6; margin-bottom: 10px; }
+.install-tag { font-size: 12px; font-family: system-ui, sans-serif; letter-spacing: 0; vertical-align: middle; font-weight: 600; color: var(--text-2); border: 1px solid var(--border); border-radius: 100px; padding: 2px 9px; margin-left: 4px; white-space: nowrap; }
+.install-tag.rec { color: #fff; background: var(--orange); border-color: var(--orange); }
+.install-code { border-radius: 8px 8px 0 0; margin-bottom: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.install-copy {
+  width: 100%; min-height: 42px; background: #2A2A2A; border: none; border-radius: 0 0 8px 8px;
+  color: #fff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; transition: background var(--tr);
+}
+.install-copy:hover { background: #383838; }
 
 .claude-mockup { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
 .mock-header {
@@ -423,11 +457,12 @@ section[id], #hero { scroll-margin-top: 96px; }
 
 /* Idea Express — chat embebido, versión blanca de alto contraste (fuentes >=16px: evita el auto-zoom de iOS al enfocar) */
 .ie-modal {
-  display: none; position: fixed; inset: 0; z-index: 2000;
-  background: rgba(0,0,0,0.7);
-  align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  border: none; background: transparent;
+  align-items: center; justify-content: center; padding: 16px;
 }
-.ie-modal.open { display: flex; }
+.ie-modal[open] { display: flex; }
+.ie-modal::backdrop { background: rgba(0,0,0,0.7); }
 .ie-modal-inner {
   width: 100%; max-width: 420px; max-height: 88vh; display: flex; flex-direction: column; background: #fff;
   border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 20px 60px rgba(0,0,0,0.35);
@@ -445,20 +480,27 @@ section[id], #hero { scroll-margin-top: 96px; }
 .ie-footer { padding: 12px 16px; background: #fff; border-top: 1px solid #e4e4e7; }
 .ie-text-row { display: flex; gap: 8px; }
 .ie-text-row input {
-  flex: 1; background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 8px;
-  color: #18181b; padding: 10px 12px; font-size: 16px; outline: none; font-family: inherit;
+  flex: 1; min-width: 0; background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 8px;
+  color: #18181b; padding: 10px 12px; font-size: 16px; font-family: inherit;
 }
+.ie-modal :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .ie-text-row input::placeholder { color: #a1a1aa; }
 .ie-send-btn { background: var(--orange); color: #fff; border: none; border-radius: 8px; padding: 0 16px; font-size: 16px; cursor: pointer; flex-shrink: 0; }
-.ie-pay-btn {
-  background: var(--orange); color: #fff; border: none; border-radius: 10px; padding: 13px 0;
-  font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 4px;
+.ie-action {
+  display: block; width: 100%; min-height: 44px; padding: 11px 12px; margin-bottom: 8px;
+  background: #fff; border: 1px solid #d4d4d8; border-radius: 10px; color: #3f3f46;
+  font-size: 14px; font-weight: 700; font-family: inherit; line-height: 1.4; text-align: center; cursor: pointer;
 }
-.ie-pay-btn:disabled { background: #e4e4e7; color: #a1a1aa; cursor: not-allowed; }
-.ie-error { color: #ef4444; font-size: 12px; margin-top: 2px; }
+.ie-action:hover { border-color: var(--orange); }
+.ie-action.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+.ie-action.primary:hover { background: #6c32ce; }
+.ie-note { font-size: 14px; font-weight: 600; color: #27272a; text-align: center; margin-bottom: 10px; }
+.ie-minor { display: flex; justify-content: center; gap: 20px; }
+.ie-minor > * { background: none; border: none; padding: 6px 2px; font-size: 12px; font-family: inherit; color: #71717a; text-decoration: underline; cursor: pointer; }
 .ie-spinner { width: 28px; height: 28px; border: 3px solid #e4e4e7; border-top-color: var(--orange); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 8px auto; }
 .ie-verdict-badge { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; border-radius: 6px; padding: 4px 10px; margin-bottom: 8px; }
 @media print {
+  #ie-modal::backdrop { display: none; }
   body > *:not(#ie-modal) { display: none !important; }
   #ie-modal { position: static !important; background: #fff !important; padding: 0 !important; display: block !important; }
   .ie-modal-inner { position: static !important; max-width: none !important; max-height: none !important; width: auto !important; border: none !important; box-shadow: none !important; }
@@ -466,85 +508,149 @@ section[id], #hero { scroll-margin-top: 96px; }
   .ie-modal-inner .mock-body { overflow: visible !important; }
 }
 
+/* HISTORIA KF-1 — dos boletos de evaluación y una cinta entre los cambios */
+.kf-story { position: relative; display: grid; grid-template-columns: 330px 1fr 330px; gap: 0 56px; align-items: start; }
+.tk { position: relative; z-index: 1; color: #0A0A0A; }
+.tk.no { --bg: var(--red); transform: rotate(-2.5deg); }
+.tk.yes { --bg: var(--green); align-self: end; transform: rotate(2deg); }
+.tk-main, .tk-stub { background: var(--bg); padding: 26px; }
+.tk-main {
+  border-radius: 24px 24px 0 0;
+  -webkit-mask: radial-gradient(circle at 0 100%, transparent 13px, #000 13.5px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent 13px, #000 13.5px) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 100%, transparent 13px, #000 13.5px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, transparent 13px, #000 13.5px) 100% 0 / 51% 100% no-repeat;
+}
+.tk-stub {
+  position: relative; border-radius: 0 0 24px 24px;
+  -webkit-mask: radial-gradient(circle at 0 0, transparent 13px, #000 13.5px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent 13px, #000 13.5px) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 0, transparent 13px, #000 13.5px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 0, transparent 13px, #000 13.5px) 100% 0 / 51% 100% no-repeat;
+}
+.tk-stub::before { content: ''; position: absolute; left: 22px; right: 22px; top: -1px; border-top: 2px dashed rgba(10,10,10,.45); }
+.tk-eval { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; }
+.tk-eval svg { width: 66px; height: 18px; display: block; }
+.tk .s3d { height: 220px; margin: 10px -26px 14px; display: flex; align-items: center; justify-content: center; }
+.tk .s3d > svg { height: 130px; }
+.kf-word { display: block; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 92px; font-weight: 700; letter-spacing: -0.05em; line-height: 0.82; }
+.tk p { font-size: 18px; font-weight: 600; line-height: 1.35; }
+.tk .btn { width: 100%; justify-content: center; margin-top: 10px; padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+.tk .btn-primary { background: #0A0A0A; margin-top: 18px; }
+.tk .btn-primary:hover { background: #262626; }
+.tk .btn-ghost { color: #0A0A0A; border-color: #0A0A0A; }
+.tk .btn-ghost:hover { background: rgba(0,0,0,0.1); color: #0A0A0A; }
+.kf-route { position: relative; display: flex; flex-direction: column; gap: 40px; padding: 72px 0; align-self: stretch; justify-content: center; }
+.kf-ribbon { position: absolute; top: 0; left: -90px; width: calc(100% + 180px); height: 100%; overflow: visible; --p: 115%; -webkit-mask: linear-gradient(#000 calc(var(--p) - 14%), transparent var(--p)); mask: linear-gradient(#000 calc(var(--p) - 14%), transparent var(--p)); }
+.kf-ribbon path { fill: none; stroke: url(#kf-grad); stroke-width: 46; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.kf-stop { position: relative; width: 88%; background: #1B1922; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+.kf-stop:nth-of-type(even) { align-self: flex-end; }
+.kf-cell { padding: 20px 24px; }
+.kf-cell p { font-size: 17px; line-height: 1.45; }
+.flagged { color: #B9B4C4; }
+.flagged strong { display: block; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; color: #fff; margin-bottom: 4px; }
+.fixed { background: var(--paper); color: var(--paper-ink); }
+.kf-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.kf-label::before { content: ''; width: 11px; height: 11px; }
+.flagged .kf-label { color: #F87171; }
+.flagged .kf-label::before { background: var(--red); border-radius: 2px; transform: rotate(45deg) scale(.85); }
+.fixed .kf-label { color: #047857; }
+.fixed .kf-label::before { background: var(--green); border-radius: 0 11px 11px 0; }
+@media (max-width: 1100px) {
+  .kf-story { grid-template-columns: 1fr; justify-items: center; }
+  .tk { width: min(330px, 100%); }
+  .tk.yes { align-self: auto; }
+  .kf-route { width: 100%; max-width: 560px; padding: 64px 0; gap: 32px; }
+  .kf-ribbon { left: -20px; width: calc(100% + 40px); top: -20px; height: calc(100% + 40px); }
+  .kf-stop { width: 92%; }
+}
+
+/* COMPARACIÓN */
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 17px; line-height: 1.45; }
+.cmp-table th, .cmp-table td { padding: 20px 28px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cmp-table thead th { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; color: #fff; padding-top: 28px; }
+.cmp-table tbody th { font-weight: 500; color: var(--text-2); padding-left: 0; }
+.cmp-table tr > :first-child { width: 25%; }
+.cmp-table tr > :nth-child(2) { background: var(--orange); color: #fff; border-color: rgba(255,255,255,0.25); }
+.cmp-table thead tr > :nth-child(2) { border-radius: 20px 20px 0 0; }
+.cmp-table tr:last-child > td { border-bottom: none; padding-top: 24px; padding-bottom: 28px; }
+.cmp-table tbody tr:last-child > :nth-child(2) { border-radius: 0 0 20px 20px; }
+.cmp-table .btn-primary { background: #fff; color: #5B21B6; }
+.cmp-table .btn-primary:hover { background: #EDE9FE; }
+@media (max-width: 640px) {
+  .cmp-table { font-size: 14px; }
+  .cmp-table thead th { font-size: 17px; }
+  .cmp-table th, .cmp-table td { padding: 14px 10px; }
+  .cmp-table .btn { padding: 10px; font-size: 14px; white-space: nowrap; }
+}
+
+/* KITIFICA */
+.kit-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+.kit-card { grid-column: span 3; display: flex; flex-direction: column; min-height: 230px; background: var(--ink-3); border-radius: 20px; padding: 24px; transition: transform 200ms cubic-bezier(0.22,1,0.36,1); }
+.kit-card.featured { grid-column: span 4; min-height: 400px; padding: 28px; position: relative; overflow: hidden; }
+.kit-card.c1 { background: var(--orange); color: #fff; }
+.kit-card.c2 { background: var(--paper); color: var(--paper-ink); }
+.kit-card.c3 { background: #C4B5FD; color: #16141C; }
+.kit-card:hover { transform: translateY(-4px); }
+.kit-path { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: auto; padding-bottom: 28px; font-size: 14px; }
+.kit-card h3 { position: relative; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+.kit-card.featured h3 { font-size: clamp(2.2rem, 4vw, 3rem); letter-spacing: -0.045em; line-height: 1; margin-bottom: 10px; }
+.kit-card p { position: relative; font-size: 15px; color: var(--text-2); line-height: 1.5; }
+.kit-card.featured p { font-size: 16px; color: inherit; max-width: 30ch; }
+.kit-shape { position: absolute; right: -56px; top: 0; width: 190px; height: 190px; }
+.c3 .kit-shape { right: -95px; }
+.kit-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 48px; }
+.kit-close { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+@media (max-width: 960px) { .kit-card { grid-column: span 6; } .kit-card.featured { grid-column: span 12; min-height: 340px; } .kit-shape { width: 140px; height: 140px; } .c3 .kit-shape { right: -70px; } }
+@media (max-width: 640px) { .kit-card { grid-column: span 12; min-height: 0; } .kit-path { padding-bottom: 20px; } }
+
 /* FAQ */
-.faq-section { padding: 80px 24px; background: var(--paper); color: var(--paper-ink); position: relative; overflow: hidden; }
-.faq-section::before {
-  content: ''; position: absolute; inset: 0;
-  background-image: url('ccb_logo_v11.png');
-  background-size: cover; background-position: center; background-repeat: no-repeat;
-  opacity: 0.5; pointer-events: none;
-}
-.faq-inner { max-width: 700px; margin: 0 auto; }
-.faq-header { text-align: center; margin-bottom: 40px; }
-.faq-list { display: flex; flex-direction: column; gap: 12px; }
-.faq-item {
-  background: #fff; border: 1px solid var(--paper-border); border-radius: var(--r);
-  overflow: hidden; transition: border-color var(--tr);
-}
-.faq-item:hover { border-color: rgba(124,58,237,0.3); }
-.faq-q {
-  padding: 18px 20px; font-size: 14px; font-weight: 600;
-  cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-}
-.faq-q::after { content: '+'; color: var(--paper-ink-2); font-size: 20px; font-weight: 300; flex-shrink: 0; }
+.faq-section { padding: 120px 24px; background: var(--paper); color: var(--paper-ink); position: relative; overflow: hidden; }
+.faq-inner { max-width: 1200px; margin: 0 auto; position: relative; display: grid; grid-template-columns: 1fr 1.9fr; gap: 40px 72px; align-items: start; }
+.faq-header { position: sticky; top: 100px; }
+.faq-header .section-title { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.85; }
+.faq-list { border-top: 1px solid rgba(22,20,28,0.22); }
+.faq-item { border-bottom: 1px solid rgba(22,20,28,0.22); }
+.faq-q { padding: 22px 0; font-size: 18px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q:hover { color: #6D28D9; }
+.faq-q::after { content: '+'; color: #6D28D9; font-size: 28px; font-weight: 400; line-height: 1; flex-shrink: 0; }
 details[open] .faq-q::after { content: '–'; }
-.faq-a { padding: 0 20px 18px; font-size: 13px; color: var(--paper-ink-2); line-height: 1.7; }
+.faq-a { padding: 0 48px 26px 0; font-size: 16px; color: #46414F; line-height: 1.65; max-width: 68ch; }
+@media (max-width: 860px) { .faq-section { padding: 80px 20px; } .faq-inner { grid-template-columns: 1fr; } .faq-header { position: static; } .faq-a { padding-right: 0; } }
 .faq-a code { background: var(--paper-2); padding: 1px 5px; border-radius: 4px; font-size: 12px; color: var(--paper-ink); }
 
 /* CTA FINAL */
-.cta-section { padding: 80px 24px 120px; }
-.cta-inner {
-  max-width: 600px; margin: 0 auto; text-align: center;
-  background: var(--orange); border: none; color: #fff;
-  border-radius: 24px; padding: 52px 36px;
-  position: relative; overflow: hidden;
-}
-.cta-inner::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 400px 300px at 50% 0%, rgba(255,255,255,0.18), transparent);
-}
-.cta-inner .eyebrow { color: rgba(255,255,255,0.85); }
-.cta-inner h2 {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; text-wrap: balance;
-  color: #fff;
-}
-.cta-inner p { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 28px; line-height: 1.65; }
-.cta-inner .btn-primary { background: #fff; color: var(--orange); }
-.cta-inner .btn-primary:hover { background: rgba(255,255,255,0.9); }
-.cta-inner .btn-ghost { color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.35); }
-.cta-inner .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+.cta-section { background: var(--orange); color: #fff; padding: 120px 24px 0; overflow: hidden; }
+.cta-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.7fr 1fr; gap: 24px 48px; align-items: end; }
+.cta-copy { padding-bottom: 120px; }
+.cta-inner .eyebrow { color: #fff; }
+.cta-inner h2 { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; text-wrap: balance; margin-bottom: 24px; }
+.cta-inner p { font-size: 18px; line-height: 1.55; margin-bottom: 32px; max-width: 42ch; }
+.cta-inner .btn-primary { background: #fff; color: #5B21B6; }
+.cta-inner .btn-primary:hover { background: #EDE9FE; }
+.cta-inner .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.6); }
+.cta-inner .btn-ghost:hover { border-color: #fff; }
+.cta-stack { width: 100%; max-width: 300px; height: auto; display: block; justify-self: end; }
+@media (max-width: 860px) { .cta-section { padding: 80px 20px 0; } .cta-inner { grid-template-columns: 1fr; } .cta-copy { padding-bottom: 32px; } .cta-stack { max-width: 180px; } .cta-3d { min-height: 420px; margin-top: 0; justify-content: center; } }
 
 /* FOOTER */
 footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 24px;
+  padding: 40px 24px;
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-  max-width: 1100px; margin: 0 auto;
+  max-width: 1200px; margin: 0 auto;
 }
+:focus-visible { outline: 3px solid var(--violet-soft); outline-offset: 3px; }
 .footer-brand {
   font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 13px; font-weight: 700; color: var(--text-2);
+  font-size: 18px; font-weight: 700; color: var(--text);
 }
 .footer-brand em { font-style: normal; color: var(--orange); }
+.footer-by:hover { text-decoration: underline; }
 .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-.footer-link { font-size: 12px; color: var(--text-3); transition: color var(--tr); }
-.footer-link:hover { color: var(--text-2); }
-.footer-copy { font-size: 11px; color: var(--text-3); width: 100%; text-align: center; margin-top: 4px; }
+.footer-link { font-size: 14px; color: var(--text-2); transition: color var(--tr); }
+.footer-link:hover { color: #fff; }
+.footer-copy { font-size: 13px; color: var(--text-3); width: 100%; margin-top: 4px; }
 .footer-kitifica { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-3); text-decoration: none; transition: opacity var(--tr); }
 .footer-kitifica:hover { opacity: 0.7; }
 .footer-kitifica svg { display: block; }
 
-.sec-icon {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 52px; height: 52px; border-radius: 16px;
-  background: var(--ink-2); border: 1px solid var(--border-warm);
-  margin-bottom: 18px; color: var(--orange);
-}
-.sec-icon svg { width: 28px; height: 28px; }
-.step-icon { color: var(--orange); margin-bottom: 8px; }
-.step-icon svg { width: 22px; height: 22px; }
 </style>
 
 <div class="hero-bg"></div>
@@ -615,7 +721,7 @@ footer {
     <a href="#claude-code" class="nav-link">Instalar</a>
     <a href="#faq" class="nav-link">FAQ</a>
   </div>
-  <a href="#claude-code" class="nav-cta">Instalar gratis →</a>
+  <button type="button" class="nav-cta" onclick="ieOpen()">Probar mi idea →</button>
 </nav>
 
 <!-- HERO -->
@@ -623,7 +729,7 @@ footer {
   <div class="hero-left">
     <div class="hero-badge">
       <div class="hero-badge-dot"><div class="hero-badge-pulse"></div></div>
-      Gratis con Claude Code
+      Gratis · Sin cuenta
     </div>
 
     <h1>Antes de construir,<br><span class="accent">preguntate si vale la pena.</span></h1>
@@ -633,25 +739,14 @@ footer {
     </p>
 
     <div class="hero-actions">
-      <a href="#claude-code" class="btn btn-primary">Evaluar mi idea gratis →</a>
-      <a href="#como-funciona" class="btn btn-ghost">Cómo funciona →</a>
-    </div>
-
-    <div style="margin-top:32px;max-width:440px;background:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span style="width:32px;height:32px;border-radius:9px;background:rgba(124,58,237,0.12);display:flex;align-items:center;justify-content:center;color:#6d28d9;flex-shrink:0;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-        </span>
-        <span style="font-size:15px;font-weight:700;color:#6d28d9;">¿Sin la compu a mano?</span>
-      </div>
-      <p style="margin:0;font-size:13px;color:#52525b;line-height:1.6;">Validá tu idea ahora desde el celular, en un chat de 3 preguntas.</p>
-      <a href="#" id="idea-express" onclick="ieOpen(); return false;" style="display:inline-flex;align-items:center;justify-content:center;background:#7c3aed;color:#fff;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:700;text-decoration:none;">Check Express →</a>
+      <button type="button" class="btn btn-primary" onclick="ieOpen()">Probar mi idea en 3 preguntas →</button>
+      <a href="#claude-code" class="btn btn-ghost">Instalar en Claude Code</a>
     </div>
   </div>
 
   <div class="hero-right" aria-hidden="true">
     <div class="hero-img-wrap">
-      <svg id="hero-stack" class="hero-stack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 387.29 1078.8">
+      <div class="s3d" data-scene="hero" aria-hidden="true"><svg id="hero-stack" class="hero-stack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 387.29 1078.8">
         <g id="hero-jump">
           <circle data-piece id="piece-1-dark" fill="#333" cx="192.98" cy="911.28" r="167.53"/>
           <path data-piece id="piece-2-blob" fill="#ccc" d="M369.66,546.63c10.37,0,18.56,8.92,17.54,19.25-9.66,98.38-92.63,175.25-193.56,175.25S9.75,664.26.09,565.87c-1.01-10.32,7.17-19.25,17.54-19.25h352.03Z"/>
@@ -661,31 +756,79 @@ footer {
             <rect data-piece id="piece-5-square" fill="#7c3aed" x="180.34" y="18.9" width="126.47" height="126.47" rx="17.61" ry="17.61"/>
           </g>
         </g>
-      </svg>
+      </svg></div>
     </div>
   </div>
 </section>
 
-<!-- FEATURE BAR -->
+<!-- FRANJA DE DATOS -->
 <div class="feature-bar">
   <div class="feature-bar-inner">
     <span class="feature-pill"><span class="dot red"></span>Puede decir "no construyas esto"</span>
-    <span class="feature-pill-sep">·</span>
     <span class="feature-pill"><span class="dot"></span>14 criterios de evaluación</span>
-    <span class="feature-pill-sep">·</span>
     <span class="feature-pill"><span class="dot green"></span>Gratis con Claude Code</span>
-    <span class="feature-pill-sep">·</span>
-    <span class="feature-pill"><span class="dot"></span>5-10 minutos de reflexión</span>
+    <span class="feature-pill"><span class="dot white"></span>5-10 minutos de reflexión</span>
   </div>
 </div>
+
+<!-- HISTORIA KF-1 -->
+<section class="kf-section" id="boveda-kf1">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Nos pasó a nosotros</span>
+      <h2 class="section-title">CC Brew nos dijo que no. <span class="hl">Tenía razón.</span></h2>
+    </div>
+    <div class="kf-story">
+      <div class="tk no">
+        <div class="tk-main">
+          <span class="tk-eval">Primera evaluación <svg viewBox="0 0 66 18" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="2" transform="rotate(45 9 9)"/><rect x="27" y="3" width="12" height="12" rx="2" transform="rotate(45 33 9)"/><rect x="51" y="3" width="12" height="12" rx="2" transform="rotate(45 57 9)"/></svg></span>
+          <div class="s3d" data-scene="generic" aria-hidden="true"><svg viewBox="0 0 100 130"><path d="M26 62V40a24 24 0 0 1 48 0v22" fill="none" stroke="#0A0A0A" stroke-width="12"/><rect x="8" y="56" width="84" height="70" rx="16" fill="#0A0A0A"/></svg></div>
+          <span class="kf-word">DON'T BUILD</span>
+        </div>
+        <div class="tk-stub"><p>Queríamos hacer un gestor de credenciales.</p></div>
+      </div>
+      <div class="kf-route">
+        <svg class="kf-ribbon" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="kf-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#EF4444"/><stop offset=".5" stop-color="#7C3AED"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs>
+          <path d="M4 10C60 2 96 14 92 30S8 40 6 56C4 76 60 86 104 82V100"/>
+        </svg>
+        <div class="kf-stop">
+          <div class="kf-cell flagged"><span class="kf-label">Lo que nos marcó</span><p><strong>Competencia.</strong> Ya hay gestores conocidos y muy buenos.</p></div>
+          <div class="kf-cell fixed"><span class="kf-label">Lo que hicimos</span><p>Nos enfocamos en quienes construyen con IA: la bóveda se usa también desde Claude Code.</p></div>
+        </div>
+        <div class="kf-stop">
+          <div class="kf-cell flagged"><span class="kf-label">Lo que nos marcó</span><p><strong>Confianza.</strong> ¿Por qué alguien le daría sus claves a un desconocido?</p></div>
+          <div class="kf-cell fixed"><span class="kf-label">Lo que hicimos</span><p>Abrimos el código para que cualquiera lo revise, y SSL Labs nos dio una A+.</p></div>
+        </div>
+        <div class="kf-stop">
+          <div class="kf-cell flagged"><span class="kf-label">Lo que nos marcó</span><p><strong>Era genérica.</strong> Nada la hacía distinta.</p></div>
+          <div class="kf-cell fixed"><span class="kf-label">Lo que hicimos</span><p>Compartís una clave con un enlace cifrado que deja de funcionar solo.</p></div>
+        </div>
+      </div>
+      <div class="tk yes">
+        <div class="tk-main">
+          <span class="tk-eval">Volvimos a evaluarla <svg viewBox="0 0 66 18" aria-hidden="true"><path d="M6 1a8 8 0 0 1 0 16z"/><path d="M30 1a8 8 0 0 1 0 16z"/><path d="M54 1a8 8 0 0 1 0 16z"/></svg></span>
+          <div class="s3d" data-scene="vault" aria-hidden="true"><svg viewBox="0 0 100 130"><path d="M26 62V40a24 24 0 0 1 48 0v22" fill="none" stroke="#0A0A0A" stroke-width="12"/><rect x="8" y="56" width="84" height="70" rx="16" fill="#0A0A0A"/></svg></div>
+          <span class="kf-word">BUILD</span>
+        </div>
+        <div class="tk-stub">
+          <p>Hoy es Bóveda KF-1.</p>
+          <button type="button" class="btn btn-primary" onclick="ieOpen()">Probar mi idea en 3 preguntas</button>
+          <a href="https://kf1.kitifica.com/" target="_blank" rel="noopener" class="btn btn-ghost">Ver Bóveda KF-1</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- EL PROBLEMA -->
 <section class="problem-section problem-section--light" style="position:relative;overflow:hidden;">
   <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background-image:url(/ccb_logo_v10.png);background-size:cover;background-position:center;background-repeat:no-repeat;mix-blend-mode:hard-light;opacity:0.60;z-index:0;"></div>
   <div class="problem-inner" style="position:relative;z-index:1;">
-    <div class="sec-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.31171 10.7615C8.23007 5.58716 9.68925 3 12 3C14.3107 3 15.7699 5.58716 18.6883 10.7615L19.0519 11.4063C21.4771 15.7061 22.6897 17.856 21.5937 19.428C20.4978 21 17.7864 21 12.3637 21H11.6363C6.21356 21 3.50217 21 2.40626 19.428C1.31034 17.856 2.52291 15.7061 4.94805 11.4063L5.31171 10.7615ZM12 7.25C12.4142 7.25 12.75 7.58579 12.75 8V13C12.75 13.4142 12.4142 13.75 12 13.75C11.5858 13.75 11.25 13.4142 11.25 13V8C11.25 7.58579 11.5858 7.25 12 7.25ZM12 17C12.5523 17 13 16.5523 13 16C13 15.4477 12.5523 15 12 15C11.4477 15 11 15.4477 11 16C11 16.5523 11.4477 17 12 17Z" clip-rule="evenodd"/></svg></div>
-    <span class="eyebrow">El problema</span>
-    <h2 class="section-title">Construir nunca fue tan fácil. <span style="color:var(--orange)">El problema es saber qué vale la pena construir.</span></h2>
+    <div>
+      <span class="eyebrow">El problema</span>
+    <h2 class="section-title">Construir nunca fue tan fácil. <span class="hl">El problema es saber qué vale la pena construir.</span></h2>
+    </div>
     <div class="problem-body">
       <p>Antes, construir software era caro. Tomaba semanas, costaba miles de dólares, y por eso pensabas dos veces antes de empezar.</p>
       <p><strong>Ahora construir es barato.</strong> Claude Code puede generar una app en minutos. Pero tu tiempo no se volvió barato. Y construir la cosa equivocada sigue siendo una pérdida enorme.</p>
@@ -696,77 +839,86 @@ footer {
 
 <!-- CÓMO FUNCIONA -->
 <section class="steps-section" id="como-funciona">
-  <div class="steps-inner">
-    <div class="steps-header">
+  <div class="wrap">
+    <div class="head steps-header">
       <span class="eyebrow">Cómo funciona</span>
       <h2 class="section-title">Cinco pasos que pueden ahorrarte días.</h2>
-      <p class="section-sub" style="margin:14px auto 0;text-align:center;">No es un formulario largo. Es una conversación corta que desafía tu idea — y tu negocio.</p>
+      <p class="section-sub">No es un formulario largo. Es una conversación corta que desafía tu idea — y tu negocio.</p>
     </div>
 
-    <div class="steps-track">
-      <div class="steps-line" aria-hidden="true"></div>
-
-      <div class="step-card highlight">
-        <div class="step-num"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M3.25 22C3.25 21.5858 3.58579 21.25 4 21.25H20C20.4142 21.25 20.75 21.5858 20.75 22C20.75 22.4142 20.4142 22.75 20 22.75H4C3.58579 22.75 3.25 22.4142 3.25 22Z" clip-rule="evenodd"/><path d="M11.5201 14.929L11.5201 14.9289L17.4368 9.01225C16.6315 8.6771 15.6777 8.12656 14.7757 7.22455C13.8736 6.32238 13.323 5.36846 12.9879 4.56312L7.07106 10.4799L7.07101 10.48C6.60932 10.9417 6.37846 11.1725 6.17992 11.4271C5.94571 11.7273 5.74491 12.0522 5.58107 12.396C5.44219 12.6874 5.33894 12.9972 5.13245 13.6167L4.04356 16.8833C3.94194 17.1882 4.02128 17.5243 4.2485 17.7515C4.47573 17.9787 4.81182 18.0581 5.11667 17.9564L8.38334 16.8676C9.00281 16.6611 9.31256 16.5578 9.60398 16.4189C9.94775 16.2551 10.2727 16.0543 10.5729 15.8201C10.8275 15.6215 11.0584 15.3907 11.5201 14.929Z"/><path d="M19.0786 7.37044C20.3071 6.14188 20.3071 4.14999 19.0786 2.92142C17.85 1.69286 15.8581 1.69286 14.6296 2.92142L13.9199 3.63105C13.9296 3.6604 13.9397 3.69015 13.9502 3.72028C14.2103 4.47 14.701 5.45281 15.6243 6.37602C16.5475 7.29923 17.5303 7.78999 18.28 8.05009C18.31 8.0605 18.3396 8.07054 18.3688 8.08021L19.0786 7.37044Z"/></g></svg></div>
-        <div class="step-body">
-          <h3>Contale tu idea</h3>
-          <p>Sin estructura. Qué es, para quién es, y qué problema creés que resuelve.</p>
-          <span class="step-result">→ Detectamos supuestos y vacíos</span>
+    <ol class="steps-track">
+      <li class="folder">
+        <button type="button" class="folder-tab" aria-label="Ir al paso 1: Idea">1 <span>Idea</span></button>
+        <div class="folder-body">
+          <div class="folder-copy">
+            <h3>Contale tu idea</h3>
+            <p>Sin estructura. Qué es, para quién es, y qué problema creés que resuelve.</p>
+            <span class="step-result">Detectamos supuestos y vacíos</span>
+          </div>
+          <div class="art art-idea" aria-hidden="true"><div class="bubble">Una app para que los restaurantes <mark>vean sus ventas</mark> en tiempo real <mark>desde el celular</mark>.</div><div class="note">¿Te lo pidieron?</div><div class="note">¿Cómo lo hacen hoy?</div></div>
         </div>
-      </div>
-
-      <div class="step-card">
-        <div class="step-num"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.5997 2.37562 15.1116 3.04346 16.4525C3.22094 16.8088 3.28001 17.2161 3.17712 17.6006L2.58151 19.8267C2.32295 20.793 3.20701 21.677 4.17335 21.4185L6.39939 20.8229C6.78393 20.72 7.19121 20.7791 7.54753 20.9565C8.88836 21.6244 10.4003 22 12 22Z"/></svg></div>
-        <div class="step-body">
-          <h3>Te cuestionamos</h3>
-          <p>Preguntas diseñadas para encontrar lo que no cierra. No te ayudamos a desarrollar la idea — la cuestionamos.</p>
-          <span class="step-result">→ Señalamos riesgos, complejidad y alcance</span>
+      </li>
+      <li class="folder">
+        <button type="button" class="folder-tab" aria-label="Ir al paso 2: Preguntas">2 <span>Preguntas</span></button>
+        <div class="folder-body">
+          <div class="folder-copy">
+            <h3>Te cuestionamos</h3>
+            <p>Preguntas diseñadas para encontrar lo que no cierra. No te ayudamos a desarrollar la idea — la cuestionamos.</p>
+            <span class="step-result">Señalamos riesgos, complejidad y alcance</span>
+          </div>
+          <div class="art art-ask" aria-hidden="true"><div>¿Para quién es?</div><div>¿Qué usan hoy en su lugar?</div><div>¿Por qué ahora, por qué vos?</div></div>
         </div>
-      </div>
-
-      <div class="step-card">
-        <div class="step-num"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></g></svg></div>
-        <div class="step-body">
-          <h3>Validamos demanda real</h3>
-          <p>Google Trends, gratis, sin inventar números. Si nadie busca el problema que resolvés, te lo decimos antes de seguir.</p>
-          <span class="step-result">→ Interés real, no una corazonada · requiere el MCP instalado</span>
+      </li>
+      <li class="folder">
+        <button type="button" class="folder-tab" aria-label="Ir al paso 3: Demanda">3 <span>Demanda</span></button>
+        <div class="folder-body">
+          <div class="folder-copy">
+            <h3>Validamos demanda real</h3>
+            <p>Google Trends, gratis, sin inventar números. Si nadie busca el problema que resolvés, te lo decimos antes de seguir.</p>
+            <span class="step-result">Interés real, no una corazonada · requiere el MCP instalado</span>
+          </div>
+          <div class="art art-trend" aria-hidden="true"><i style="--h:22;--d:0.0"></i><i style="--h:28;--d:0.7"></i><i style="--h:24;--d:1.4"></i><i style="--h:36;--d:2.1"></i><i style="--h:33;--d:2.8"></i><i style="--h:45;--d:3.5"></i><i style="--h:41;--d:4.2"></i><i style="--h:56;--d:4.9"></i><i style="--h:52;--d:5.6"></i><i style="--h:68;--d:6.3"></i><i style="--h:77;--d:7.0"></i><i style="--h:92;--d:7.7" class=now></i><span>Interés de búsqueda (ejemplo)</span></div>
         </div>
-      </div>
-
-      <div class="step-card">
-        <div class="step-num"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></svg></div>
-        <div class="step-body">
-          <h3>14 criterios — Business Check incluido</h3>
-          <p>10 de producto + 4 que separan un producto de un negocio: foso defensivo, go-to-market, unit economics, frecuencia de uso.</p>
-          <span class="step-result">→ ¿Es clonable en una tarde? ¿Quién te paga?</span>
+      </li>
+      <li class="folder">
+        <button type="button" class="folder-tab" aria-label="Ir al paso 4: Criterios">4 <span>Criterios</span></button>
+        <div class="folder-body">
+          <div class="folder-copy">
+            <h3>14 criterios — Business Check incluido</h3>
+            <p>10 de producto + 4 que separan un producto de un negocio: foso defensivo, go-to-market, unit economics, frecuencia de uso.</p>
+            <span class="step-result">¿Es clonable en una tarde? ¿Quién te paga?</span>
+          </div>
+          <div class="art art-crit" aria-hidden="true"><i style="--d:0.0"></i><i style="--d:0.6"></i><i style="--d:1.2"></i><i style="--d:1.8"></i><i style="--d:2.4"></i><i style="--d:3.0"></i><i style="--d:3.6"></i><i style="--d:4.2"></i><i style="--d:4.8"></i><i style="--d:5.4"></i><b style="--d:6">Foso defensivo</b><b style="--d:7">Go-to-market</b><b style="--d:8">Unit economics</b><b style="--d:9">Frecuencia de uso</b></div>
         </div>
-      </div>
-
-      <div class="step-card highlight">
-        <div class="step-num"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4.17157 3.17157C3 4.34315 3 6.22876 3 10V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V10C21 6.22876 21 4.34315 19.8284 3.17157C18.6569 2 16.7712 2 13 2H11C7.22876 2 5.34315 2 4.17157 3.17157ZM7.25 8C7.25 7.58579 7.58579 7.25 8 7.25H16C16.4142 7.25 16.75 7.58579 16.75 8C16.75 8.41421 16.4142 8.75 16 8.75H8C7.58579 8.75 7.25 8.41421 7.25 8ZM7.25 12C7.25 11.5858 7.58579 11.25 8 11.25H16C16.4142 11.25 16.75 11.5858 16.75 12C16.75 12.4142 16.4142 12.75 16 12.75H8C7.58579 12.75 7.25 12.4142 7.25 12ZM8 15.25C7.58579 15.25 7.25 15.5858 7.25 16C7.25 16.4142 7.58579 16.75 8 16.75H13C13.4142 16.75 13.75 16.4142 13.75 16C13.75 15.5858 13.4142 15.25 13 15.25H8Z" clip-rule="evenodd"/></svg></div>
-        <div class="step-body">
-          <h3>Recibí tu decisión</h3>
-          <p><strong>BUILD</strong>, <strong>RETHINK</strong> o <strong>DON'T BUILD</strong> — con el mayor riesgo categorizado, horas estimadas y el stack que te conviene. Nada genérico.</p>
-          <span class="step-result">→ Si vale, el brief queda listo para Claude Code</span>
+      </li>
+      <li class="folder">
+        <button type="button" class="folder-tab" aria-label="Ir al paso 5: Decisión">5 <span>Decisión</span></button>
+        <div class="folder-body">
+          <div class="folder-copy">
+            <h3>Recibí tu decisión</h3>
+            <p><strong>BUILD</strong>, <strong>RETHINK</strong> o <strong>DON'T BUILD</strong> — con el mayor riesgo categorizado, horas estimadas y el stack que te conviene. Nada genérico.</p>
+            <span class="step-result">Si vale, el brief queda listo para Claude Code</span>
+          </div>
+          <div class="art art-verdict" aria-hidden="true"><div>DON'T BUILD</div><div>RETHINK</div><div>BUILD</div></div>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- LA DECISIÓN -->
 <section class="decision-section" id="decision">
-  <div class="decision-inner">
-    <div class="decision-header">
+  <div class="wrap">
+    <div class="head decision-header">
       <span class="eyebrow">Build · Rethink · Don't Build</span>
-      <h2 class="section-title">No te decimos qué construir. <span style="color:var(--orange)">Te ayudamos a decidir si vale la pena.</span></h2>
-      <p class="section-sub" style="margin:14px auto 0;text-align:center;">Cada idea recibe una evaluación honesta — con las razones, el mayor riesgo y qué hacer antes de abrir Claude Code. Basada en lo que nos contaste, no en lo que queremos escuchar.</p>
+      <h2 class="section-title">No te decimos qué construir. <span class="hl">Te ayudamos a decidir si vale la pena.</span></h2>
+      <p class="section-sub">Cada idea recibe una evaluación honesta — con las razones, el mayor riesgo y qué hacer antes de abrir Claude Code. Basada en lo que nos contaste, no en lo que queremos escuchar.</p>
     </div>
 
     <div class="decision-demo">
       <div class="decision-card build">
-        <span class="decision-label build">BUILD</span>
-        <h3>Dashboard de métricas para restaurantes</h3>
+        <div class="decision-top"><div class="s3d" data-scene="build" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 200a100 100 0 0 1 100-100v100z" fill="#065F46"/><path d="M100 0h100v100A100 100 0 0 1 100 0z" fill="#6EE7B7"/></svg></div><span class="decision-word">BUILD</span><h3>Dashboard de métricas para restaurantes</h3></div>
+        <div class="decision-body">
         <div class="decision-field">
           <div class="decision-field-label">Señal más fuerte</div>
           <div class="decision-field-value">Problema claro: el dueño no puede ver sus ventas en tiempo real desde el celular.</div>
@@ -783,11 +935,12 @@ footer {
           <div class="decision-field-label">Stack recomendado</div>
           <div class="decision-field-value">Next.js + Supabase — directo, sin fricción para construirlo con Claude Code</div>
         </div>
+        </div>
       </div>
 
       <div class="decision-card rethink">
-        <span class="decision-label rethink">RETHINK</span>
-        <h3>App de fitness con IA</h3>
+        <div class="decision-top"><div class="s3d" data-scene="rethink" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M200 0v100a100 100 0 0 1 0-100z" fill="#92400E"/><path d="M200 0a100 100 0 0 0 0 200z" fill="#FCD34D"/><circle cx="60" cy="150" r="50" fill="#92400E"/></svg></div><span class="decision-word">RETHINK</span><h3>App de fitness con IA</h3></div>
+        <div class="decision-body">
         <div class="decision-field">
           <div class="decision-field-label">Señal más fuerte</div>
           <div class="decision-field-value">El problema existe — la gente abandona rutinas genéricas.</div>
@@ -804,6 +957,7 @@ footer {
           <div class="decision-field-label">Qué cambiaría la decisión</div>
           <div class="decision-field-value">Empezar con solo AI coaching, sin video ni nutrition — y un ángulo que no sea clonable.</div>
         </div>
+        </div>
       </div>
     </div>
   </div>
@@ -811,51 +965,79 @@ footer {
 
 <!-- PUEDE DECIR NO -->
 <section class="sayan-section">
-  <div class="sayan-inner">
+  <div class="wrap sayan-inner">
+    <div>
     <span class="eyebrow">No somos tu cheerleader</span>
-    <div class="sayan-quote">CC Brew no está acá para bancar tu idea.<br><span style="color:var(--orange)">Está acá para desafiarla.</span></div>
+    <div class="sayan-quote">CC Brew no está acá para bancar tu idea.<br><span class="hl">Está acá para desafiarla.</span></div>
     <p class="sayan-sub">
       Una buena herramienta de evaluación debe poder decirte "no construyas esto todavía". Y eso es exactamente lo que hacemos. Porque perder el tiempo construyendo es peor que la mala noticia.
     </p>
+    </div>
+    <div class="s3d" data-scene="fallen" aria-hidden="true"><svg class="fallen" viewBox="0 0 560 292" aria-hidden="true">
+      <circle data-fall cx="90" cy="210" r="80" fill="#3A3A3A"/>
+      <g transform="translate(236 215) rotate(26)"><path data-fall d="M-75 0A75 75 0 0 0 75 0Z" fill="#CCC"/></g>
+      <circle data-fall cx="354" cy="245" r="45" fill="#777"/>
+      <path data-fall d="M402 290a70 70 0 0 1 140 0Z" fill="#F2F2F2"/>
+      <g transform="translate(472 184) rotate(9)"><rect data-fall x="-32" y="-32" width="64" height="64" rx="9" fill="#7C3AED"/></g>
+    </svg></div>
   </div>
 </section>
 
 <!-- QUÉ AHORRAS -->
 <section class="save-section">
-  <div class="save-inner">
-    <div class="save-header">
+  <div class="wrap">
+    <div class="head save-header">
       <span class="eyebrow">Qué evitás</span>
       <h2 class="section-title">¿Cuánto te cuesta construir algo que nunca debiste construir?</h2>
-      <p class="section-sub" style="margin:14px auto 0;text-align:center;">CC Brew busca detectar estos problemas antes de que se conviertan en código.</p>
+      <p class="section-sub">CC Brew busca detectar estos problemas antes de que se conviertan en código.</p>
     </div>
 
     <div class="save-grid">
       <div class="save-card">
-        <div class="save-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></svg></div>
-        <h4>Tiempo perdido</h4>
+        <div class="s3d" data-scene="time" aria-hidden="true"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="56" fill="#3A3A3A"/><path d="M56 56V0a56 56 0 1 1-56 56z" fill="#8B5CF6"/></svg></div>
+        <h3>Tiempo perdido</h3>
         <p>Días o semanas construyendo algo que nadie pidió.</p>
       </div>
       <div class="save-card">
-        <div class="save-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.39 4.39a1 1 0 0 0 1.68-.474a2.5 2.5 0 1 1 3.014 3.015a1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474a2.5 2.5 0 1 0-3.014 3.015a1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474a2.5 2.5 0 1 1-3.014-3.015a1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474a2.5 2.5 0 1 0 3.014-3.015a1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg></div>
-        <h4>Complejidad innecesaria</h4>
+        <div class="s3d" data-scene="complex" aria-hidden="true"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M0 0h54v54A54 54 0 0 1 0 0z" fill="#F2F2F2"/><circle cx="85" cy="27" r="27" fill="#8B5CF6"/><path d="M0 112a54 54 0 0 1 54-54v54z" fill="#777"/><path d="M58 58h27a27 27 0 0 1 0 54H58z" fill="#C4B5FD"/></svg></div>
+        <h3>Complejidad innecesaria</h3>
         <p>Features que complican el proyecto sin justificación.</p>
       </div>
       <div class="save-card">
-        <div class="save-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2m10-6V2m0 20v-4"/></g></svg></div>
-        <h4>Alcance desbordado</h4>
+        <div class="s3d" data-scene="scope" aria-hidden="true"><svg viewBox="0 0 112 112" aria-hidden="true"><rect y="40" width="72" height="72" rx="8" fill="#F2F2F2"/><circle cx="70" cy="48" r="48" fill="#8B5CF6"/></svg></div>
+        <h3>Alcance desbordado</h3>
         <p>Una V1 que intenta ser todo y no es nada.</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- EXPRESS O COMPLETA -->
+<section class="cmp-section" id="comparar">
+  <div class="wrap">
+    <div class="head"><h2 class="section-title">Express o evaluación completa</h2></div>
+    <table class="cmp-table">
+      <thead><tr><td></td><th scope="col">Check Express</th><th scope="col">Evaluación completa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Para quién</th><td>Cualquiera con una idea</td><td>Quien construye con Claude Code</td></tr>
+        <tr><th scope="row">Qué hace</th><td>3 preguntas</td><td>6 a 10 preguntas y 14 criterios</td></tr>
+        <tr><th scope="row">Demanda en Google Trends</th><td>No</td><td>Sí, con el MCP</td></tr>
+        <tr><th scope="row">Qué recibís</th><td>Veredicto y por qué</td><td>Veredicto, mayor riesgo, horas, stack y brief si es BUILD</td></tr>
+        <tr><th scope="row">Qué necesitás</th><td>Nada</td><td>Claude Code</td></tr>
+        <tr><td></td><td><button type="button" class="btn btn-primary" onclick="ieOpen()">Probar ahora</button></td><td><a href="#claude-code" class="btn btn-ghost">Instalar</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <!-- CLAUDE CODE -->
 <section class="claude-section" id="claude-code">
   <div class="claude-inner">
-    <div>
-      <div class="sec-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path d="M14.1809 4.2755C14.581 4.3827 14.8185 4.79396 14.7113 5.19406L10.7377 20.0238C10.6304 20.4239 10.2192 20.6613 9.81909 20.5541C9.41899 20.4469 9.18156 20.0356 9.28876 19.6355L13.2624 4.80583C13.3696 4.40573 13.7808 4.16829 14.1809 4.2755Z"/><path d="M16.4425 7.32781C16.7196 7.01993 17.1938 6.99497 17.5017 7.27206L19.2392 8.8358C19.9756 9.49847 20.5864 10.0482 21.0058 10.5467C21.4468 11.071 21.7603 11.6342 21.7603 12.3295C21.7603 13.0248 21.4468 13.5881 21.0058 14.1123C20.5864 14.6109 19.9756 15.1606 19.2392 15.8233L17.5017 17.387C17.1938 17.6641 16.7196 17.6391 16.4425 17.3313C16.1654 17.0234 16.1904 16.5492 16.4983 16.2721L18.1947 14.7452C18.9826 14.0362 19.5138 13.5558 19.8579 13.1467C20.1882 12.7541 20.2603 12.525 20.2603 12.3295C20.2603 12.1341 20.1882 11.9049 19.8579 11.5123C19.5138 11.1033 18.9826 10.6229 18.1947 9.91383L16.4983 8.387C16.1904 8.10991 16.1654 7.63569 16.4425 7.32781Z"/><path d="M7.50178 8.387C7.80966 8.10991 7.83462 7.63569 7.55752 7.32781C7.28043 7.01993 6.80621 6.99497 6.49833 7.27206L4.76084 8.8358C4.0245 9.49847 3.41369 10.0482 2.99428 10.5467C2.55325 11.071 2.23975 11.6342 2.23975 12.3295C2.23975 13.0248 2.55325 13.5881 2.99428 14.1123C3.41369 14.6109 4.02449 15.1606 4.76082 15.8232L6.49833 17.387C6.80621 17.6641 7.28043 17.6391 7.55752 17.3313C7.83462 17.0234 7.80966 16.5492 7.50178 16.2721L5.80531 14.7452C5.01743 14.0362 4.48623 13.5558 4.14213 13.1467C3.81188 12.7541 3.73975 12.525 3.73975 12.3295C3.73975 12.1341 3.81188 11.9049 4.14213 11.5123C4.48623 11.1033 5.01743 10.6229 5.80531 9.91383L7.50178 8.387Z"/></g></svg></div>
-      <span class="eyebrow" style="color:#22c55e">Gratis con Claude Code</span>
+    <div class="claude-head">
+      <div>
+      <span class="eyebrow">Gratis con Claude Code</span>
       <h2 class="section-title">Cuando vale la pena, construí con Claude Code</h2>
+      </div>
       <p class="claude-desc">CC Brew no compite con Claude Code — lo complementa. Primero evaluás con CC Brew. Si la idea sobrevive, llevás el brief a Claude Code y arrancás a construir. El diferencial es tener una etapa dedicada a decidir antes de pasar al código.</p>
     </div>
     <div class="claude-mockup">
@@ -893,40 +1075,90 @@ footer {
         </div>
       </div>
     </div>
-    <div class="claude-install-col">
-      <div class="claude-install-wrap">
-        <div class="claude-tabs">
-          <button class="claude-tab-btn active" onclick="claudeTab(this,'skill')">Skill</button>
-          <button class="claude-tab-btn" onclick="claudeTab(this,'mcp')">MCP</button>
-        </div>
-        <div id="claude-tab-skill" class="claude-tab-panel active" style="padding:16px 18px 14px;">
-          <a href="/skill/SKILL.md" download="SKILL.md" onclick="trackInstall('skill_download')" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;background:var(--orange);color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:opacity 140ms;margin-bottom:12px;">
+    <ol class="claude-install-col install-steps">
+      <li class="install-step">
+        <h3>Instalá el Skill <span class="install-tag">Necesario</span></h3>
+        <a href="/skill/SKILL.md" download="SKILL.md" onclick="trackInstall('skill_download')" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;background:var(--orange);color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:opacity 140ms;margin-bottom:12px;">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Descargar SKILL.md
           </a>
-          <div style="font-size:12px;color:var(--orange);line-height:1.5;margin-bottom:10px;font-weight:600;">Con solo el Skill no tenés validación de demanda con Google Trends — para eso instalá también el MCP (pestaña de al lado).</div>
-          <div style="font-size:11px;color:var(--text-3);margin-bottom:12px;">Arrastrá el archivo al chat de Claude Code y pegá este prompt:</div>
-          <div class="claude-code" style="border-radius:8px 8px 0 0;margin-bottom:0;white-space:pre-wrap;line-height:1.6;font-size:11px;">Instala este archivo como una Skill de Claude Code:
+        <p>Arrastrá el archivo al chat de Claude Code y pegá este prompt:</p>
+        <div class="claude-code install-code">Instala este archivo como una Skill de Claude Code:
 1. Muévelo a ~/.claude/skills/cc-brew/SKILL.md
 2. Agrega esta entrada en ~/.claude/CLAUDE.md
 
 # cc-brew
 - **cc-brew** (`~/.claude/skills/cc-brew/SKILL.md`) - evalúa ideas antes de construirlas
   Trigger: `/cc-brew`</div>
-          <button id="copy-skill-btn" onclick="copyInstallPrompt('skill')" style="width:100%;padding:10px;background:#2A2A2A;border:none;border-radius:0 0 8px 8px;color:#E0E0E0;font-size:13px;font-weight:700;cursor:pointer;transition:background 200ms;display:flex;align-items:center;justify-content:center;gap:8px;">
-            <span>Copiar prompt</span>
-            <span id="skill-copy-count" style="font-size:11px;font-weight:500;color:#666;background:#1A1A1A;border-radius:4px;padding:1px 6px;display:none;"></span>
-          </button>
-        </div>
-        <div id="claude-tab-mcp" class="claude-tab-panel" style="padding:16px 18px 14px;">
-          <div style="font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:10px;">Ejecutá este comando en tu terminal. Un solo paso.</div>
-          <div class="claude-code" style="border-radius:8px 8px 0 0;margin-bottom:0;white-space:pre-wrap;line-height:1.6;font-size:11px;">claude mcp add cc-brew --transport http "https://cc-brew-mcp.netlify.app/mcp" --scope user</div>
-          <button id="copy-mcp-btn" onclick="copyInstallPrompt('mcp')" style="width:100%;padding:10px;background:var(--orange);border:none;border-radius:0 0 8px 8px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:background 200ms;display:flex;align-items:center;justify-content:center;gap:8px;">
-            <span>Copiar comando</span>
-            <span id="mcp-copy-count" style="font-size:11px;font-weight:500;color:rgba(255,255,255,0.6);background:rgba(0,0,0,0.2);border-radius:4px;padding:1px 6px;display:none;"></span>
-          </button>
-        </div>
-      </div>
+        <button type="button" id="copy-skill-btn" class="install-copy" onclick="copyInstallPrompt('skill')"><span>Copiar prompt</span></button>
+      </li>
+      <li class="install-step">
+        <h3>Agregá el MCP <span class="install-tag rec">Recomendado</span></h3>
+        <p>Suma Google Trends y guarda tu evaluación. Ejecutá este comando en tu terminal:</p>
+        <div class="claude-code install-code">claude mcp add cc-brew --transport http "https://cc-brew-mcp.netlify.app/mcp" --scope user</div>
+        <button type="button" id="copy-mcp-btn" class="install-copy" onclick="copyInstallPrompt('mcp')"><span>Copiar comando</span></button>
+      </li>
+      <li class="install-step">
+        <h3>Escribí <code>/cc-brew</code></h3>
+        <p>Hacelo en Claude Code y contá tu idea.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- KITIFICA -->
+<section class="kit-section" id="kitifica">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Kitifica</span>
+      <h2 class="section-title">Siete ideas nuestras. <span class="hl">Ninguna pasó a la primera.</span></h2>
+      <p class="section-sub">Seis salieron RETHINK y una, DON'T BUILD. CC Brew nos mostró qué faltaba, lo trabajamos y volvimos a evaluar. Hoy las siete existen.</p>
+    </div>
+    <div class="kit-grid">
+      <a class="kit-card featured c1" href="https://kaja.kitifica.com/" target="_blank" rel="noopener">
+        <div class="s3d kit-3d" data-scene="kaja" aria-hidden="true"><svg class="kit-shape" viewBox="0 0 190 190" aria-hidden="true"><path d="M190 0A95 95 0 0 0 190 190z" fill="#4C1D95"/><path d="M95 0A95 95 0 0 0 95 190z" fill="#A78BFA"/></svg></div>
+        <span class="kit-path"><span class="decision-label rethink">RETHINK</span><span aria-hidden="true">→</span><span class="decision-label build">BUILD</span></span>
+        <h3>Kaja</h3>
+        <p>Vendé en mostrador y sabé al momento qué te queda en inventario.</p>
+      </a>
+      <a class="kit-card featured c2" href="https://invok.kitifica.com/" target="_blank" rel="noopener">
+        <div class="s3d kit-3d" data-scene="invok" aria-hidden="true"><svg class="kit-shape" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="95" fill="#D6CFE6"/><path d="M95 0a95 95 0 0 1 0 190z" fill="#7C3AED"/></svg></div>
+        <span class="kit-path"><span class="decision-label rethink">RETHINK</span><span aria-hidden="true">→</span><span class="decision-label build">BUILD</span></span>
+        <h3>Invok</h3>
+        <p>Decí quién te visita y la caseta se entera enseguida.</p>
+      </a>
+      <a class="kit-card featured c3" href="https://textifika.kitifica.com/" target="_blank" rel="noopener">
+        <div class="s3d kit-3d" data-scene="textifika" aria-hidden="true"><svg class="kit-shape" viewBox="0 0 190 190" aria-hidden="true"><path d="M0 0h95v95A95 95 0 0 1 0 0z" fill="#7C3AED"/><path d="M0 190a95 95 0 0 1 95-95v95z" fill="#F2F0F6"/></svg></div>
+        <span class="kit-path"><span class="decision-label rethink">RETHINK</span><span aria-hidden="true">→</span><span class="decision-label build">BUILD</span></span>
+        <h3>Textifika</h3>
+        <p>Dale un libro a tu IA y pedile respuestas con número de página.</p>
+      </a>
+      <a class="kit-card" href="https://printifika.kitifica.com/" target="_blank" rel="noopener">
+        <span class="kit-path"><span class="decision-label rethink">RETHINK</span><span aria-hidden="true">→</span><span class="decision-label build">BUILD</span></span>
+        <h3>Printifika</h3>
+        <p>De tus fotos y stickers a una hoja lista para la imprenta, gratis.</p>
+      </a>
+      <a class="kit-card" href="https://dosisgo.kitifica.com/" target="_blank" rel="noopener">
+        <span class="kit-path"><span class="decision-label rethink">RETHINK</span><span aria-hidden="true">→</span><span class="decision-label build">BUILD</span></span>
+        <h3>DosisGo <span class="install-tag">Piloto</span></h3>
+        <p>Tu farmacia, vendiendo por WhatsApp.</p>
+      </a>
+      <a class="kit-card" href="https://kf1.kitifica.com/" target="_blank" rel="noopener">
+        <span class="kit-path"><span class="decision-label dont">DON'T BUILD</span><span aria-hidden="true">→</span><span class="decision-label build">BUILD</span></span>
+        <h3>Bóveda KF-1</h3>
+        <p>Compartí una contraseña con un enlace que caduca.</p>
+      </a>
+      <a class="kit-card" href="https://kardeck.kitifica.com/" target="_blank" rel="noopener">
+        <span class="kit-path"><span class="decision-label rethink">RETHINK</span><span aria-hidden="true">→</span><span class="decision-label build">BUILD</span></span>
+        <h3>Kardeck</h3>
+        <p>Que tu carro te avise cuándo le toca taller.</p>
+      </a>
+    </div>
+    <div class="kit-foot">
+    <p class="kit-close">¿Te salió RETHINK? A nosotros también. Trabajémosla juntos.</p>
+    <div class="center-actions">
+      <a href="https://kitifica.com/?utm_source=ccbrew&amp;utm_medium=landing#contacto" target="_blank" rel="noopener" class="btn btn-primary">Hablar con Kitifica</a>
+    </div>
     </div>
   </div>
 </section>
@@ -935,7 +1167,6 @@ footer {
 <section class="faq-section" id="faq">
   <div class="faq-inner">
     <div class="faq-header">
-      <div class="sec-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM12 7.75C11.3787 7.75 10.875 8.25368 10.875 8.875C10.875 9.28921 10.5392 9.625 10.125 9.625C9.71079 9.625 9.375 9.28921 9.375 8.875C9.375 7.42525 10.5503 6.25 12 6.25C13.4497 6.25 14.625 7.42525 14.625 8.875C14.625 9.58584 14.3415 10.232 13.883 10.704C13.7907 10.7989 13.7027 10.8869 13.6187 10.9708C13.4029 11.1864 13.2138 11.3753 13.0479 11.5885C12.8289 11.8699 12.75 12.0768 12.75 12.25V13C12.75 13.4142 12.4142 13.75 12 13.75C11.5858 13.75 11.25 13.4142 11.25 13V12.25C11.25 11.5948 11.555 11.0644 11.8642 10.6672C12.0929 10.3733 12.3804 10.0863 12.6138 9.85346C12.6842 9.78321 12.7496 9.71789 12.807 9.65877C13.0046 9.45543 13.125 9.18004 13.125 8.875C13.125 8.25368 12.6213 7.75 12 7.75ZM12 17C12.5523 17 13 16.5523 13 16C13 15.4477 12.5523 15 12 15C11.4477 15 11 15.4477 11 16C11 16.5523 11.4477 17 12 17Z" clip-rule="evenodd"/></svg></div>
       <span class="eyebrow">Preguntas frecuentes</span>
       <h2 class="section-title">FAQ</h2>
     </div>
@@ -963,11 +1194,11 @@ footer {
       </details>
       <details class="faq-item">
         <summary class="faq-q">¿Necesito Claude Code para usar CC Brew?</summary>
-        <div class="faq-a">Sí. CC Brew corre dentro de Claude Code CLI. Instalás el Skill, agregás <code>/cc-brew</code> a tu CLAUDE.md y ya. Los comandos están en la sección <a href="#claude-code" style="color:var(--orange);">Instalar</a> de esta página.</div>
+        <div class="faq-a">Para Check Express, no: son 3 preguntas aquí mismo. Para la evaluación completa, sí, porque corre dentro de Claude Code.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">¿Es realmente gratis?</summary>
-        <div class="faq-a">Sí. CC Brew usa tu suscripción de Claude Code — no hay créditos, no hay cuenta aparte, no hay pago adicional. Si ya pagás Claude Code, CC Brew es gratis para vos.</div>
+        <div class="faq-a">Sí. Check Express es gratis y no pide cuenta. La evaluación completa usa tu suscripción de Claude Code: si ya la pagás, no hay ningún costo adicional ni créditos aparte.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">¿Puedo evaluar tantas ideas como quiera?</summary>
@@ -996,21 +1227,34 @@ footer {
 <!-- CTA FINAL -->
 <section class="cta-section">
   <div class="cta-inner">
+    <div class="cta-copy">
     <span class="eyebrow">5 minutos de reflexión</span>
     <h2>¿Vale la pena construirlo?</h2>
     <p>Son 5 minutos que pueden ahorrarte días de construcción innecesaria.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-      <a href="https://ccbrew.kitifica.com" class="btn btn-primary" style="font-size:15px;padding:14px 28px;border-radius:14px;">
+    <div class="center-actions">
+      <button type="button" onclick="ieOpen()" class="btn btn-primary">
         Evaluar mi idea ahora →
-      </a>
-      <a href="#como-funciona" class="btn btn-ghost" style="font-size:14px;">Ver cómo funciona</a>
+      </button>
+      <a href="#como-funciona" class="btn btn-ghost">Ver cómo funciona</a>
     </div>
+    </div>
+    <div class="s3d cta-3d" data-scene="cta" aria-hidden="true"><svg class="cta-stack" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 387.29 740">
+        <g>
+          <circle fill="#4C1D95" cx="192.98" cy="911.28" r="167.53"/>
+          <path fill="#ccc" d="M369.66,546.63c10.37,0,18.56,8.92,17.54,19.25-9.66,98.38-92.63,175.25-193.56,175.25S9.75,664.26.09,565.87c-1.01-10.32,7.17-19.25,17.54-19.25h352.03Z"/>
+          <path fill="#f2f2f2" d="M305.18,268.09c7.43-7.43,19.69-6.76,26.22,1.46,53.35,67.08,49,164.98-13.06,227.04-62.05,62.05-159.95,66.4-227.04,13.06-8.22-6.54-8.88-18.8-1.46-26.22l215.32-215.32Z"/>
+          <circle fill="#C4B5FD" cx="185.79" cy="247.49" r="98.66"/>
+          <g transform="translate(129.42 -148.17) rotate(45)">
+            <rect fill="#0A0A0A" x="180.34" y="18.9" width="126.47" height="126.47" rx="17.61" ry="17.61"/>
+          </g>
+        </g>
+      </svg></div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <span class="footer-brand">CC <em>Brew</em> by Kitifica</span>
+  <span class="footer-brand">CC <em>Brew</em> <a href="https://kitifica.com" target="_blank" rel="noopener" class="footer-by">by Kitifica</a></span>
   <div class="footer-links">
     <a href="https://github.com/kitifica-max/cc-brew" target="_blank" rel="noopener" class="footer-link" style="display:inline-flex;align-items:center;gap:5px;">
       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg>
@@ -1026,57 +1270,28 @@ footer {
   <span class="footer-copy">© 2026 Kitifica · Think before you build</span>
 </footer>
 
-<div id="ie-modal" class="ie-modal">
+<dialog id="ie-modal" class="ie-modal" aria-labelledby="ie-title">
   <div class="ie-modal-inner">
     <div class="mock-header">
       <span class="mock-dot red"></span>
       <span class="mock-dot yellow"></span>
       <span class="mock-dot green"></span>
-      <span class="mock-title">Idea Express</span>
-      <button class="ie-close" onclick="ieClose()" aria-label="Cerrar">×</button>
+      <span class="mock-title" id="ie-title">Check Express</span>
+      <button type="button" class="ie-close" onclick="ieClose()" aria-label="Cerrar">×</button>
     </div>
-    <div class="mock-body" id="ie-messages"></div>
+    <div class="mock-body" id="ie-messages" aria-live="polite"></div>
     <div class="ie-footer" id="ie-footer"></div>
   </div>
-</div>
+</dialog>
 
 <script>
-function claudeTab(btn, id) {
-  btn.closest('.claude-install-wrap').querySelectorAll('.claude-tab-btn').forEach(b => b.classList.remove('active'));
-  btn.closest('.claude-install-wrap').querySelectorAll('.claude-tab-panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('claude-tab-' + id).classList.add('active');
-}
-function trackInstall(event) {
+function trackInstall(event, metadata) {
   fetch('/.netlify/functions/track', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ event })
-  }).catch(() => {});
-}
-// Copy counts loaded from server { skill_copy: N, mcp_copy: N }
-var _copyCounts = { skill_copy: 0, mcp_copy: 0 };
-
-function _renderCount(id, count) {
-  var elId = id === 'skill' ? 'skill-copy-count' : 'mcp-copy-count';
-  var el = document.getElementById(elId);
-  if (!el) return;
-  if (count > 0) {
-    el.textContent = count + (count === 1 ? ' persona lo probó' : ' personas lo probaron');
-    el.style.display = '';
-  }
-}
-
-function _loadCopyCounts() {
-  fetch('/.netlify/functions/track')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      _copyCounts.skill_copy = data.skill_copy || 0;
-      _copyCounts.mcp_copy   = data.mcp_copy   || 0;
-      _renderCount('skill', _copyCounts.skill_copy);
-      _renderCount('mcp',   _copyCounts.mcp_copy);
-    })
-    .catch(function() {});
+    body: JSON.stringify({ event: event, metadata: metadata }),
+    keepalive: true
+  }).catch(function() {});
 }
 
 function copyInstallPrompt(id) {
@@ -1085,23 +1300,12 @@ function copyInstallPrompt(id) {
     skill: 'Instala este archivo como una Skill de Claude Code:\n1. Muévelo a ~/.claude/skills/cc-brew/SKILL.md\n2. Agrega esta entrada en ~/.claude/CLAUDE.md:\n\n# cc-brew\n- **cc-brew** (`~/.claude/skills/cc-brew/SKILL.md`) - evalúa ideas antes de construirlas con Claude Code\n  Trigger: `/cc-brew`'
   };
   navigator.clipboard.writeText(prompts[id]).catch(function() {});
-  var eventName = id + '_copy';
-  trackInstall(eventName);
-  // Optimistic counter increment
-  _copyCounts[eventName] = (_copyCounts[eventName] || 0) + 1;
-  _renderCount(id, _copyCounts[eventName]);
+  trackInstall(id + '_copy');
   var btn = document.getElementById('copy-' + id + '-btn');
   var span = btn.querySelector('span');
   var orig = span.textContent;
   span.textContent = '✓ Copiado';
   setTimeout(function() { span.textContent = orig; }, 2000);
-}
-
-// Load counts on page ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', _loadCopyCounts);
-} else {
-  _loadCopyCounts();
 }
 
 // ---- Idea Express: chat embebido en el landing ----
@@ -1114,6 +1318,7 @@ var IE_QUESTIONS = [
 ];
 var ieStep = 0;
 var ieAnswers = {};
+var ieRun = 0; // descarta respuestas de una sesión ya cerrada o reiniciada
 
 function ieMsgEl(who, text) {
   var wrap = document.createElement('div');
@@ -1144,9 +1349,13 @@ function ieShowTextInput() {
   var input = document.createElement('input');
   input.type = 'text';
   input.id = 'ie-input';
+  input.maxLength = 500; // mismo tope que valida idea-express-verdict
   input.placeholder = 'Escribí tu respuesta...';
+  input.setAttribute('aria-label', IE_QUESTIONS[ieStep].text);
   var btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'ie-send-btn';
+  btn.setAttribute('aria-label', 'Enviar');
   btn.textContent = '→';
   btn.onclick = ieSend;
   input.onkeydown = function(e) { if (e.key === 'Enter') ieSend(); };
@@ -1169,6 +1378,7 @@ function ieSend() {
       ieShowTextInput();
     }, 300);
   } else {
+    trackInstall('express_complete');
     setTimeout(ieGetVerdict, 300);
   }
 }
@@ -1186,103 +1396,144 @@ function ieGetVerdict() {
   var answers = {};
   for (var k in ieAnswers) { if (k !== 'idea_text') answers[k] = ieAnswers[k]; }
 
+  var run = ieRun;
   fetch(IE_SUPABASE_URL + '/functions/v1/idea-express-verdict', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ idea_text: ieAnswers.idea_text, answers: answers }),
-  }).then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
+  }).then(function(res) { return res.json().then(function(data) { return { ok: res.ok, status: res.status, data: data }; }); })
     .then(function(r) {
-      var sp2 = document.getElementById('ie-wait-spinner');
-      if (sp2) sp2.remove();
-      if (!r.ok || r.data.error) {
-        ieBotSay('No pude generar el veredicto. Intentá de nuevo en un rato.');
-        return;
-      }
+      if (run !== ieRun) return;
+      if (r.status === 429) return ieShowError(r.data.error, false);
+      if (!r.ok || !IE_COLORS[r.data.decision]) return ieShowError('No pude generar el veredicto.', true);
       ieShowVerdict(r.data);
     })
     .catch(function() {
-      var sp2 = document.getElementById('ie-wait-spinner');
-      if (sp2) sp2.remove();
-      ieBotSay('Error de conexión. Verificá tu internet e intentá de nuevo.');
+      if (run === ieRun) ieShowError('Error de conexión. Verificá tu internet.', true);
     });
 }
 
 function ieOpen() {
+  ieRun++;
   ieStep = 0;
   ieAnswers = {};
   document.getElementById('ie-messages').innerHTML = '';
-  document.getElementById('ie-modal').classList.add('open');
+  var modal = document.getElementById('ie-modal');
+  if (!modal.open) modal.showModal();
   ieBotSay(IE_QUESTIONS[0].text);
   ieShowTextInput();
+  trackInstall('express_open');
 }
 function ieClose() {
-  document.getElementById('ie-modal').classList.remove('open');
+  document.getElementById('ie-modal').close();
+}
+document.getElementById('ie-modal').addEventListener('close', function() { ieRun++; });
+
+var IE_COLORS = { BUILD: '#10B981', RETHINK: '#F59E0B', "DON'T BUILD": '#EF4444' };
+
+function ieRemoveSpinner() {
+  var sp = document.getElementById('ie-wait-spinner');
+  if (sp) sp.remove();
+}
+
+// Botón (onClick) o enlace (href) del pie del chat.
+function ieAction(label, opts) {
+  var el = document.createElement(opts.href ? 'a' : 'button');
+  if (opts.href) el.href = opts.href; else el.type = 'button';
+  if (opts.external) { el.target = '_blank'; el.rel = 'noopener'; }
+  el.className = 'ie-action';
+  el.textContent = label;
+  if (opts.onClick) el.onclick = opts.onClick;
+  return el;
+}
+
+function ieShowActions(els) {
+  var footer = document.getElementById('ie-footer');
+  footer.innerHTML = '';
+  els.forEach(function(el) { footer.appendChild(el); });
+  var first = footer.querySelector('.ie-action');
+  if (first) { first.classList.add('primary'); first.focus(); }
+  var box = document.getElementById('ie-messages');
+  box.scrollTop = box.scrollHeight;
+}
+
+function ieShowError(text, canRetry) {
+  ieRemoveSpinner();
+  ieBotSay(text);
+  ieShowActions([canRetry
+    ? ieAction('Reintentar', { onClick: ieGetVerdict })
+    : ieAction('Evaluación completa', { href: '#claude-code', onClick: ieClose })]);
+}
+
+// Nunca incluye la idea: solo el veredicto.
+function ieShare(decision, btn) {
+  var text = 'CC Brew evaluó mi idea: ' + decision + '. ¿Qué te dice de la tuya? https://ccbrew.kitifica.com';
+  var done = function() { trackInstall('express_share', { decision: decision }); };
+  if (navigator.share) {
+    navigator.share({ text: text }).then(done).catch(function() {}); // cancelar no es un error
+    return;
+  }
+  var say = function(msg) {
+    btn.textContent = msg;
+    setTimeout(function() { btn.textContent = 'Compartir'; }, 2000);
+  };
+  navigator.clipboard.writeText(text)
+    .then(function() { say('Texto copiado'); done(); })
+    .catch(function() { say('No se pudo copiar'); });
 }
 
 function ieShowVerdict(v) {
-  var sp = document.getElementById('ie-wait-spinner');
-  if (sp) sp.remove();
-  var colors = { BUILD: '#10B981', RETHINK: '#F59E0B', "DON'T BUILD": '#EF4444' };
-  var wrap = document.createElement('div');
-  wrap.className = 'mock-claude-msg';
-  var av = document.createElement('span');
-  av.className = 'mock-avatar claude-av';
-  av.textContent = 'C';
+  ieRemoveSpinner();
+  trackInstall('express_verdict', { decision: v.decision });
+  var wrap = ieMsgEl('bot', v.por_que);
   var content = document.createElement('div');
   content.className = 'mock-claude-content';
   var badge = document.createElement('div');
   badge.className = 'ie-verdict-badge';
-  badge.style.color = colors[v.decision] || '#E0E0E0';
-  badge.style.border = '1.5px solid ' + (colors[v.decision] || '#525252');
+  badge.style.alignSelf = 'flex-start';
+  badge.style.color = IE_COLORS[v.decision];
+  badge.style.border = '1.5px solid ' + IE_COLORS[v.decision];
   badge.textContent = v.decision;
-  var bubble = document.createElement('div');
-  bubble.className = 'mock-bubble';
-  bubble.textContent = v.por_que;
   content.appendChild(badge);
-  content.appendChild(bubble);
-  wrap.appendChild(av);
+  content.appendChild(wrap.lastChild);
   wrap.appendChild(content);
   ieAppend(wrap);
 
-  var footer = document.getElementById('ie-footer');
-  footer.innerHTML = '';
-  var save = document.createElement('button');
-  save.type = 'button';
-  save.style.cssText = 'display:block;width:100%;background:transparent;border:1px solid #e4e4e7;color:#52525b;border-radius:10px;padding:11px 0;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:8px;font-family:inherit;';
-  save.textContent = 'Guardar como PDF';
-  save.onclick = function() { window.print(); };
-  footer.appendChild(save);
-  var cta = document.createElement('a');
-  cta.href = '#claude-code';
-  cta.className = 'ie-pay-btn';
-  cta.style.display = 'block';
-  cta.style.textAlign = 'center';
-  cta.style.textDecoration = 'none';
-  cta.textContent = 'Evaluación completa gratis →';
-  cta.onclick = function() { ieClose(); };
-  footer.appendChild(cta);
+  var kitifica = function(label) {
+    return ieAction(label, {
+      href: 'https://kitifica.com/?utm_source=ccbrew&utm_medium=express&utm_campaign=' + v.decision.toLowerCase() + '#contacto',
+      external: true,
+      onClick: function() { trackInstall('express_kitifica', { decision: v.decision }); }
+    });
+  };
+  var full = ieAction('Evaluación completa', { href: '#claude-code', onClick: ieClose });
+  var share = ieAction('Compartir', { onClick: function() { ieShare(v.decision, share); } });
+  var els;
+  if (v.decision === 'BUILD') {
+    els = [kitifica('Construirla con Kitifica'), full, share];
+  } else if (v.decision === 'RETHINK') {
+    var note = document.createElement('p');
+    note.className = 'ie-note';
+    note.textContent = 'A nosotros también nos salió RETHINK. Trabajémosla juntos.';
+    els = [note, full, kitifica('Trabajarla con Kitifica'), share];
+  } else {
+    els = [share, ieAction('Probar otra idea', { onClick: ieOpen }), full];
+  }
+
+  var minor = document.createElement('div');
+  minor.className = 'ie-minor';
+  var pdf = document.createElement('button');
+  pdf.type = 'button';
+  pdf.textContent = 'Guardar como PDF';
+  pdf.onclick = function() { window.print(); };
   var coffee = document.createElement('a');
   coffee.href = 'https://s.wompi.sv/2296744pHy';
   coffee.target = '_blank';
   coffee.rel = 'noopener';
-  coffee.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding:11px 0;background:rgba(124,58,237,0.08);border:1.5px solid #7c3aed;border-radius:10px;font-size:13px;font-weight:700;color:#6d28d9;text-decoration:none;';
-  coffee.innerHTML =
-    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/>' +
-      '<line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>' +
-    '</svg>' +
-    '<span>Buy me a coffee →</span>';
-  footer.appendChild(coffee);
-  if (window.gsap) {
-    gsap.to(coffee, {
-      scale: 1.06,
-      boxShadow: '0 6px 18px rgba(124,58,237,0.4)',
-      duration: 0.8,
-      ease: 'sine.inOut',
-      yoyo: true,
-      repeat: -1,
-    });
-  }
+  coffee.textContent = 'Buy me a coffee';
+  minor.appendChild(pdf);
+  minor.appendChild(coffee);
+  ieShowActions(els.concat(minor));
 }
 
 </script>
@@ -1313,7 +1564,7 @@ function ieShowVerdict(v) {
       .from('.hero-actions > *',  { opacity: 0, y: 10, stagger: 0.09, duration: 0.35 }, '-=0.18');
   })();
 
-  gsap.to('#hero-stack', {
+  gsap.to('.hero-right', {
     y: -55, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.4 }
   });
@@ -1334,7 +1585,7 @@ function ieShowVerdict(v) {
   })();
 
   gsap.from('.feature-pill', {
-    opacity: 0, x: -10, stagger: 0.07, duration: 0.45,
+    opacity: 0, y: 10, stagger: 0.07, duration: 0.45,
     scrollTrigger: { trigger: '.feature-bar', start: 'top 92%' }
   });
 
@@ -1352,15 +1603,15 @@ function ieShowVerdict(v) {
     var tl = gsap.timeline({ scrollTrigger: { trigger: '.steps-section', start: 'top 82%' } });
     tl.from('.steps-header .eyebrow, .steps-header .section-title, .steps-header .section-sub',
       { opacity: 0, y: 18, stagger: 0.1, duration: 0.5 });
-    tl.from('.step-card', { opacity: 0, x: -16, stagger: 0.14, duration: 0.55, ease: 'power2.out' }, '-=0.1');
+    // Cada carpeta anima su ilustración al entrar.
+    document.querySelector('.steps-track').classList.add('anim');
+    gsap.utils.toArray('.folder').forEach(function (f) {
+      ScrollTrigger.create({ trigger: f, start: 'top 62%', once: true, onEnter: function () { f.classList.add('in'); } });
+    });
+    // La cinta de KF-1 se dibuja con el scroll.
+    gsap.fromTo('.kf-ribbon', { '--p': '0%' }, { '--p': '115%', ease: 'none',
+      scrollTrigger: { trigger: '.kf-route', start: 'top 70%', end: 'bottom 75%', scrub: 0.4 } });
   })();
-
-  // La línea conectora crece a medida que se scrollea la secuencia — el
-  // "hint" visual de hacia dónde va el proceso, no solo un fade estático.
-  gsap.to('.steps-line', {
-    scaleY: 1, ease: 'none',
-    scrollTrigger: { trigger: '.steps-track', start: 'top 75%', end: 'bottom 60%', scrub: 0.6 }
-  });
 
   (function () {
     var tl = gsap.timeline({ scrollTrigger: { trigger: '.decision-section', start: 'top 82%' } });
@@ -1373,6 +1624,8 @@ function ieShowVerdict(v) {
     var tl = gsap.timeline({ scrollTrigger: { trigger: '.sayan-section', start: 'top 82%' } });
     tl.from('.sayan-quote', { opacity: 0, y: 22, duration: 0.6, ease: 'power3.out' });
     tl.from('.sayan-sub', { opacity: 0, y: 14, duration: 0.45 }, '-=0.2');
+    // La torre de la portada, derrumbada: las piezas caen y rebotan.
+    tl.from('[data-fall]', { y: -260, opacity: 0, stagger: 0.09, duration: 0.9, ease: 'bounce.out' }, '-=0.5');
   })();
 
   (function () {
@@ -1390,6 +1643,13 @@ function ieShowVerdict(v) {
     tl.from('.claude-install-col', { opacity: 0, x: 32, duration: 0.65, ease: 'power2.out' }, '-=0.45');
   })();
 
+  [['.kf-section', '.tk, .kf-stop'], ['.cmp-section', '.cmp-table'], ['.kit-section', '.kit-card']].forEach(function (x) {
+    var tl = gsap.timeline({ scrollTrigger: { trigger: x[0], start: 'top 82%' } });
+    tl.from(x[0] + ' .eyebrow, ' + x[0] + ' .section-title, ' + x[0] + ' .section-sub', { opacity: 0, y: 18, stagger: 0.1, duration: 0.5 });
+    // clearProps: el transform inline de GSAP taparía el hover de las tarjetas
+    tl.from(x[1], { opacity: 0, y: 24, stagger: 0.08, duration: 0.5, clearProps: 'all' }, '-=0.1');
+  });
+
   (function () {
     var tl = gsap.timeline({ scrollTrigger: { trigger: '.faq-section', start: 'top 82%' } });
     tl.from('.faq-header .eyebrow, .faq-header .section-title',
@@ -1398,9 +1658,9 @@ function ieShowVerdict(v) {
       { opacity: 0, y: 20, stagger: 0.06, duration: 0.45 }, '-=0.1');
   })();
 
-  gsap.from('.cta-inner', {
-    opacity: 0, scale: 0.92, y: 36, duration: 0.85, ease: 'back.out(1.5)',
-    scrollTrigger: { trigger: '.cta-section', start: 'top 84%' }
+  gsap.from('.cta-copy > *', {
+    opacity: 0, y: 24, stagger: 0.08, duration: 0.6, ease: 'power3.out',
+    scrollTrigger: { trigger: '.cta-section', start: 'top 80%' }
   });
 
   gsap.from('.footer-brand, .footer-links, .footer-copy', {
@@ -1412,31 +1672,15 @@ function ieShowVerdict(v) {
 </script>
 
 <script>
-(function () {
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var svg = document.getElementById('hero-stack');
-  var hiddenOnMobile = window.matchMedia && !window.matchMedia('(min-width: 861px)').matches;
-  if (!svg || !window.gsap || reduced || hiddenOnMobile) return;
-
-  var pieces = [
-    { sel: '#piece-1-dark',   rot: 3, y: 3 },
-    { sel: '#piece-2-blob',   rot: 5, y: 4 },
-    { sel: '#piece-3-petal',  rot: 5, y: 4 },
-    { sel: '#piece-4-gray',   rot: 4, y: 3 },
-    { sel: '#piece-5-square', rot: 6, y: 5 }
-  ];
-
-  var tl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
-
-  pieces.forEach(function (p, i) {
-    var t0 = i * 0.18;
-    tl.to(p.sel, { rotation: p.rot, y: -p.y, duration: 0.5, ease: 'sine.inOut' }, t0);
-    tl.to(p.sel, { rotation: -p.rot * 0.6, y: p.y * 0.6, duration: 0.5, ease: 'sine.inOut' }, t0 + 0.5);
-    tl.to(p.sel, { rotation: 0, y: 0, duration: 0.45, ease: 'sine.inOut' }, t0 + 1.0);
+document.querySelectorAll('.folder-tab').forEach(function (tab, i, all) {
+  tab.addEventListener('click', function () {
+    var y = document.querySelector('.steps-track').getBoundingClientRect().top + scrollY;
+    for (var n = 0; n < i; n++) y += all[n].parentNode.offsetHeight + 24;
+    scrollTo({ top: y - 88 - (getComputedStyle(tab.parentNode).position === 'sticky' ? i * 48 : 0), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
-
-  var jumpStart = (pieces.length - 1) * 0.18 + 1.0 + 0.45 + 0.3;
-  tl.to('#hero-jump', { y: -14, duration: 0.22, ease: 'power2.out' }, jumpStart);
-  tl.to('#hero-jump', { y: 0, duration: 0.42, ease: 'bounce.out' }, jumpStart + 0.22);
-})();
+});
+</script>
+<script>
+// Three.js pesa: se carga después de la página. Si falla o no hay WebGL, quedan los SVG.
+addEventListener('load', function () { import('/landing/shapes3d.js').catch(function () {}); });
 </script>

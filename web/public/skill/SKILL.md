@@ -1,6 +1,6 @@
 ---
 name: cc-brew
-description: Evalúa si una idea vale la pena construirla antes de gastar tiempo y dinero. Decisión honesta: BUILD, RETHINK, o DON'T BUILD. Brief listo para Claude Code solo si la decisión es BUILD.
+description: "Evalúa si una idea vale la pena construirla antes de gastar tiempo y dinero. Decisión honesta: BUILD, RETHINK, o DON'T BUILD. Brief listo para Claude Code solo si la decisión es BUILD."
 ---
 
 # CC Brew — Skill para Claude Code
@@ -163,6 +163,9 @@ Si la decisión es BUILD, generá un brief de construcción. Sé específico, no
 1. [Acción concreta hoy]
 2. [Construir la pieza mínima]
 3. [Validar con alguien real]
+
+---
+¿Querés que la construyamos con vos? kitifica.com
 ```
 
 ---

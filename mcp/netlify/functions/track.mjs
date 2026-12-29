@@ -5,7 +5,9 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 )
 
-const ALLOWED = new Set(['skill_download', 'mcp_copy', 'skill_copy', 'evaluation_complete'])
+const EXPRESS = new Set(['express_open', 'express_complete', 'express_verdict', 'express_share', 'express_kitifica'])
+const ALLOWED = new Set(['skill_download', 'mcp_copy', 'skill_copy', 'evaluation_complete', ...EXPRESS])
+const DECISIONS = new Set(['BUILD', 'RETHINK', "DON'T BUILD"])
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -46,8 +48,11 @@ export async function handler(event) {
   let body
   try { body = JSON.parse(event.body || '{}') } catch { return { statusCode: 400, body: 'Bad JSON' } }
 
-  const { event: evt, metadata = {} } = body
+  const { event: evt } = body
+  let { metadata = {} } = body
   if (!ALLOWED.has(evt)) return { statusCode: 400, body: 'Unknown event' }
+  // Express: solo se guarda el veredicto, nunca texto libre (la idea del usuario).
+  if (EXPRESS.has(evt)) metadata = DECISIONS.has(metadata?.decision) ? { decision: metadata.decision } : {}
 
   const { error } = await supabase
     .from('cc_brew_events')

@@ -192,7 +192,9 @@ async function track_event({ event, metadata = {} }) {
   return { content: [{ type: 'text', text: 'ok' }] }
 }
 
-const TRENDS_MONTHLY_CAP = 200 // plan free de SerpApi: 250/mes, compartido entre todo el que instale el MCP — deja margen
+// Default para el plan free de SerpApi (250/mes, compartido entre todo el que instale el MCP).
+// Al ampliar el plan, subir TRENDS_MONTHLY_CAP en las variables de entorno de Netlify.
+const TRENDS_MONTHLY_CAP = Number(process.env.TRENDS_MONTHLY_CAP) || 200
 
 async function validate_demand({ keyword, geo, category }) {
   if (!keyword) throw new Error('keyword required')

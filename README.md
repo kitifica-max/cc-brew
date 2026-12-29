@@ -6,13 +6,13 @@
 
 Con IA construir es barato. Pero construir la cosa equivocada sale caro. CC Brew desafía tu idea antes de que Claude Code pierda tiempo en ella.
 
-**BUILD / RETHINK / DON'T BUILD** — una decisión honesta basada en 10 criterios. Si la respuesta es BUILD, te damos un brief listo para que Claude Code la construya.
+**BUILD / RETHINK / DON'T BUILD** — una decisión honesta basada en 14 criterios. Si la respuesta es BUILD, te damos un brief listo para que Claude Code la construya.
 
 ```
 /cc-brew en Claude Code
   Idea libre
   Cuestionario adaptativo (6-10 preguntas)
-  Evaluación con 10 criterios
+  Evaluación con 14 criterios
   Decisión: BUILD · RETHINK · DON'T BUILD
   Brief (solo si BUILD)
 ```
@@ -29,7 +29,7 @@ Con IA construir es barato. Pero construir la cosa equivocada sale caro. CC Brew
 
 ---
 
-## 10 criterios de evaluación
+## 14 criterios de evaluación
 
 | Criterio | ¿Qué mide? |
 |---|---|
@@ -43,6 +43,10 @@ Con IA construir es barato. Pero construir la cosa equivocada sale caro. CC Brew
 | `distribution` | ¿Cómo llega al cliente? |
 | `timing` | ¿Por qué ahora? |
 | `founder_fit` | ¿El fundador tiene el contexto/capacidades? |
+| `moat` | ¿Es difícil de copiar o alguien lo clona en una tarde? |
+| `gtm` | ¿Hay acceso real a la audiencia objetivo? |
+| `unit_economics` | ¿El costo por transacción deja margen? |
+| `usage_frequency` | ¿Es un dolor de uso diario o esporádico? |
 
 **Señales:** `strong` | `moderate` | `weak` | `unknown`
 

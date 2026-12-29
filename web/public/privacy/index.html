@@ -92,7 +92,7 @@
   <h2>2. Qué datos procesamos</h2>
   <ul>
     <li><strong>Evaluación completa (Skill + MCP en Claude Code)</strong>: tu idea, el cuestionario generado, tus respuestas, la decisión (BUILD/RETHINK/DON'T BUILD) y el brief de construcción se guardan en nuestra base de datos — así el flujo de varios pasos puede continuar de un paso al siguiente. El procesamiento de IA lo hace Claude Code con <strong>tu propia</strong> cuenta de Anthropic — no es una llamada que hagamos nosotros con tu idea.</li>
-    <li><strong>Check Express</strong>: tu idea y tus 2 respuestas cortas se envían a un servidor nuestro que le pide un veredicto rápido a Claude (con nuestra cuenta de Anthropic). Esta consulta <strong>no se guarda</strong> — es una sola llamada, sin base de datos de por medio.</li>
+    <li><strong>Check Express</strong>: tu idea y tus 2 respuestas cortas se envían a un servidor nuestro que le pide un veredicto rápido a Claude (con nuestra cuenta de Anthropic). Ese texto <strong>no se guarda</strong>. Solo registramos eventos de uso (abierto, completado, veredicto, compartido, clic a Kitifica) sin tu idea, y un contador diario asociado a un hash de tu IP para limitar abusos.</li>
     <li><strong>Términos de búsqueda (Google Trends)</strong>: cuando el Skill valida demanda de mercado, cacheamos el término buscado (no tu idea completa, ni tu identidad) para no repetir consultas innecesarias.</li>
     <li><strong>Analíticas internas mínimas</strong>: registramos eventos como "evaluación completada" junto con la decisión resultante, para entender uso general — nunca el contenido de tu idea.</li>
     <li><strong>Uso técnico básico</strong>: registros de errores del servicio, necesarios para mantenerlo funcionando.</li>
